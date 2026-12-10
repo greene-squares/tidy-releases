@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,monospace' font-size='30' font-weight='600' letter-spacing='-2' fill='%23f4f4f5'%3EtT%3C/text%3E%3Cpath d='M20 52 L24 48 L28 52 L32 48 L36 52 L40 48 L44 52' fill='none' stroke='%23e04b3f' stroke-width='2.4' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<title>Play Tidy: fix a sentence, dictate one, then try your own</title>
+<meta name="description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text, and holding fn turns your voice into tidy text. All on device.">
+<link rel="canonical" href="https://greene-squares.github.io/tidy-releases/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://greene-squares.github.io/tidy-releases/">
+<meta property="og:title" content="Tidy: fix grammar in any Mac app with one command">
+<meta property="og:description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text, and holding fn turns your voice into tidy text. All on device.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var saved = localStorage.getItem('tidy-theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+<link rel="stylesheet" href="site.css?v=d9c5df4b14">
+<link rel="stylesheet" href="keyboard.css?v=10de95e358">
+<link rel="stylesheet" href="play.css?v=02c6bb6e6d">
+</head>
+<body class="play">
+
+<header class="top">
+  <nav aria-label="Tidy">
+    <a class="logo" href="./" aria-label="Tidy home"><span class="t">Tid</span><span class="y">y</span></a>
+    <a class="nl" href="about.html">About</a>
+    <a class="nl" href="https://github.com/greene-squares/tidy-releases/issues">GitHub</a>
+  </nav>
+  <nav aria-label="Get Tidy">
+    <a class="ph" href="https://www.producthunt.com/products/tidy-6?utm_source=tidy-site&amp;utm_medium=link" aria-label="Featured on Product Hunt, 136 upvotes"><span class="name"><span class="pre">Featured on </span>Product Hunt</span><span class="votes"><svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0z"/></svg>136</span></a>
+    <a class="dl" href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg" title="Free. Needs macOS 26 and Apple Intelligence."><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download<span class="mac"> for Mac</span></span></a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="sr">Play Tidy: select a messy sentence and tidy it, hold fn to dictate one, then try your own.</h1>
+
+  <div class="line"><div class="text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Text to tidy" spellcheck="false"></div><span class="caret" contenteditable="false" aria-hidden="true"></span></div>
+
+  <div class="slot">
+    <p class="tip" aria-live="polite"></p>
+    <div class="hud" aria-hidden="true"><div class="pill"><span class="title"></span><svg class="squig" height="10" preserveAspectRatio="none"><path/></svg></div></div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <canvas class="under"></canvas>
+    <div class="kb">
+      <div class="rows">
+      <div class="row"><span class="k" data-code="Backquote" style="--w:1"><span class="ld"><span>~</span><span>`</span></span></span><span class="k" data-code="Digit1" style="--w:1"><span class="ld"><span>!</span><span>1</span></span></span><span class="k" data-code="Digit2" style="--w:1"><span class="ld"><span>@</span><span>2</span></span></span><span class="k" data-code="Digit3" style="--w:1"><span class="ld"><span>#</span><span>3</span></span></span><span class="k" data-code="Digit4" style="--w:1"><span class="ld"><span>$</span><span>4</span></span></span><span class="k" data-code="Digit5" style="--w:1"><span class="ld"><span>%</span><span>5</span></span></span><span class="k" data-code="Digit6" style="--w:1"><span class="ld"><span>^</span><span>6</span></span></span><span class="k" data-code="Digit7" style="--w:1"><span class="ld"><span>&</span><span>7</span></span></span><span class="k" data-code="Digit8" style="--w:1"><span class="ld"><span>*</span><span>8</span></span></span><span class="k" data-code="Digit9" style="--w:1"><span class="ld"><span>(</span><span>9</span></span></span><span class="k" data-code="Digit0" style="--w:1"><span class="ld"><span>)</span><span>0</span></span></span><span class="k" data-code="Minus" style="--w:1"><span class="ld"><span>_</span><span>&minus;</span></span></span><span class="k" data-code="Equal" style="--w:1"><span class="ld"><span>+</span><span>=</span></span></span><span class="k" data-code="Backspace" style="--w:1.5"><span class="lw r">delete</span></span></div>
+      <div class="row"><span class="k" data-code="Tab" style="--w:1.5"><span class="lw l">tab</span></span><span class="k" data-code="KeyQ" style="--w:1"><span class="lc">Q</span></span><span class="k" data-code="KeyW" style="--w:1"><span class="lc">W</span></span><span class="k" data-code="KeyE" style="--w:1"><span class="lc">E</span></span><span class="k" data-code="KeyR" style="--w:1"><span class="lc">R</span></span><span class="k on" data-code="KeyT" style="--w:1"><span class="lc">T</span></span><span class="k" data-code="KeyY" style="--w:1"><span class="lc">Y</span></span><span class="k" data-code="KeyU" style="--w:1"><span class="lc">U</span></span><span class="k" data-code="KeyI" style="--w:1"><span class="lc">I</span></span><span class="k" data-code="KeyO" style="--w:1"><span class="lc">O</span></span><span class="k" data-code="KeyP" style="--w:1"><span class="lc">P</span></span><span class="k" data-code="BracketLeft" style="--w:1"><span class="ld"><span>{</span><span>[</span></span></span><span class="k" data-code="BracketRight" style="--w:1"><span class="ld"><span>}</span><span>]</span></span></span><span class="k" data-code="Backslash" style="--w:1"><span class="ld"><span>|</span><span>\</span></span></span></div>
+      <div class="row"><span class="k" data-code="CapsLock" style="--w:1.75"><span class="lw l">caps lock</span></span><span class="k on" data-code="KeyA" style="--w:1"><span class="lc">A</span></span><span class="k" data-code="KeyS" style="--w:1"><span class="lc">S</span></span><span class="k" data-code="KeyD" style="--w:1"><span class="lc">D</span></span><span class="k" data-code="KeyF" style="--w:1"><span class="lc">F</span></span><span class="k" data-code="KeyG" style="--w:1"><span class="lc">G</span></span><span class="k" data-code="KeyH" style="--w:1"><span class="lc">H</span></span><span class="k" data-code="KeyJ" style="--w:1"><span class="lc">J</span></span><span class="k" data-code="KeyK" style="--w:1"><span class="lc">K</span></span><span class="k" data-code="KeyL" style="--w:1"><span class="lc">L</span></span><span class="k" data-code="Semicolon" style="--w:1"><span class="ld"><span>:</span><span>;</span></span></span><span class="k" data-code="Quote" style="--w:1"><span class="ld"><span>&quot;</span><span>'</span></span></span><span class="k" data-code="Enter" style="--w:1.75"><span class="lw r">return</span></span></div>
+      <div class="row"><span class="k" data-code="ShiftLeft" style="--w:2.25"><span class="lw l">shift</span></span><span class="k" data-code="KeyZ" style="--w:1"><span class="lc">Z</span></span><span class="k" data-code="KeyX" style="--w:1"><span class="lc">X</span></span><span class="k" data-code="KeyC" style="--w:1"><span class="lc">C</span></span><span class="k" data-code="KeyV" style="--w:1"><span class="lc">V</span></span><span class="k" data-code="KeyB" style="--w:1"><span class="lc">B</span></span><span class="k" data-code="KeyN" style="--w:1"><span class="lc">N</span></span><span class="k" data-code="KeyM" style="--w:1"><span class="lc">M</span></span><span class="k" data-code="Comma" style="--w:1"><span class="ld"><span>&lt;</span><span>,</span></span></span><span class="k" data-code="Period" style="--w:1"><span class="ld"><span>&gt;</span><span>.</span></span></span><span class="k" data-code="Slash" style="--w:1"><span class="ld"><span>?</span><span>/</span></span></span><span class="k" data-code="ShiftRight" style="--w:2.25"><span class="lw r">shift</span></span></div>
+      <div class="row"><span class="k on" data-code="Fn" style="--w:1"><span class="ls r">fn</span><span class="lw l"><svg class="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9"/></svg></span></span><span class="k on" data-code="ControlLeft" style="--w:1"><span class="ls l">&#8963;</span><span class="lw l">control</span></span><span class="k on" data-code="AltLeft" style="--w:1"><span class="ls l">&#8997;</span><span class="lw l">option</span></span><span class="k on" data-code="MetaLeft" style="--w:1.25"><span class="ls l">&#8984;</span><span class="lw l">command</span></span><span class="k" data-code="Space" style="--w:5"><span class="lw l"></span></span><span class="k" data-code="MetaRight" style="--w:1.25"><span class="ls r">&#8984;</span><span class="lw r">command</span></span><span class="k" data-code="AltRight" style="--w:1"><span class="ls r">&#8997;</span><span class="lw r">option</span></span><span class="arrows" style="--w:3"><span class="k aL" data-code="ArrowLeft"><i class="tri"></i></span><span class="k aU" data-code="ArrowUp"><i class="tri"></i></span><span class="k aD" data-code="ArrowDown"><i class="tri"></i></span><span class="k aR" data-code="ArrowRight"><i class="tri"></i></span></span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="play.js?v=5625b86efb"></script>
+</body>
+</html>
