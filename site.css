@@ -58,17 +58,18 @@ button { font: inherit; color: inherit; }
    the baseline, where only the y's tail reaches. It breaks for the tail, in two
    pieces: one under "Tid" that stops short of it, and one that picks up just
    past it and runs on beyond the y. The gap is set in em from each piece's own
-   letters, so it follows the y wherever the font puts it. */
-.logo { display: inline-block; margin-right: 4px; padding: 2px 0.42em 2px 0; white-space: nowrap;
-  font: 600 16px/1 var(--display); letter-spacing: -0.025em; color: var(--ink); }
+   letters, so it follows the y wherever the font puts it. The same size as the
+   links beside it; the squiggle is sized in em to match. */
+.logo { display: inline-block; margin-right: 4px; padding: 2px 0.14em 2px 0; white-space: nowrap;
+  font: 600 13px/1 var(--display); letter-spacing: -0.025em; color: var(--ink); }
 .logo span { position: relative; }
 .logo span::after {
-  content: ""; position: absolute; top: calc(0.9375em + 0.6px); height: 3px; background: var(--red);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .65 0 2.35 2 .65 4 2.35 6 .65' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 4px 3px repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .65 0 2.35 2 .65 4 2.35 6 .65' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 4px 3px repeat-x;
+  content: ""; position: absolute; top: calc(0.9375em + 0.5px); height: 0.19em; background: var(--red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .75 0 2.25 2 .75 4 2.25 6 .75' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 0.25em 0.19em repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .75 0 2.25 2 .75 4 2.25 6 .75' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 0.25em 0.19em repeat-x;
 }
 .logo .t::after { left: 0; right: 0.04em; }
-.logo .y::after { left: 0.34em; right: -0.42em; }
+.logo .y::after { left: 0.34em; right: -0.14em; }
 
 @media (max-width: 600px) {
   .top { padding: 16px 18px; } .top nav { gap: 16px; }
