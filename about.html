@@ -18,88 +18,128 @@
     if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
   })();
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css?v=699da2b73b">
+<link rel="stylesheet" href="about.css?v=61d28ec4f4">
 </head>
 <body>
 
-  <div class="wrap navWrap">
-    <a href="index.html" style="display:flex;align-items:center;gap:11px;color:inherit">
-      <div class="icon" style="width:32px;height:32px;border-radius:9px;font-size:14px;box-shadow:inset 0 0 0 1px var(--iconinset)">tT</div>
-      <div style="font-size:20px;font-weight:600;letter-spacing:-0.03em">Tidy</div>
-    </a>
-    <div style="display:flex;align-items:center;gap:20px">
-      <a href="about.html" class="nlink" style="font-size:15px;color:var(--ink)">About</a>
-      <a href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg" class="btn" aria-label="Download for Mac" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/></svg></a>
-    </div>
+<header class="top">
+  <nav aria-label="Tidy">
+    <a class="logo" href="./" aria-label="Tidy home"><span class="t">Tid</span><span class="y">y</span></a>
+    <a class="nl" href="about.html" aria-current="page">About</a>
+    <a class="nl" href="https://github.com/greene-squares/tidy-releases/issues">GitHub</a>
+  </nav>
+  <nav aria-label="Get Tidy">
+    <a class="ph" href="https://www.producthunt.com/products/tidy-6?utm_source=tidy-site&amp;utm_medium=link" aria-label="Featured on Product Hunt, 136 upvotes"><span class="name"><span class="pre">Featured on </span>Product Hunt</span><span class="votes"><svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0z"/></svg>136</span></a>
+    <a class="dl" href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg" title="Free. Needs macOS 26 and Apple Intelligence."><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download<span class="mac"> for Mac</span></span></a>
+  </nav>
+</header>
+
+<main>
+<article class="sheet">
+
+  <div class="intro">
+    <h1>Tidy fixes your writing in place, in any Mac app.</h1>
+    <p>Select some text and press a shortcut, or hold fn and speak. It runs on Apple&rsquo;s on-device models, so what you write and say never leaves your Mac.</p>
   </div>
 
-  <div class="wrap pageWrap">
-    <div class="doc">
+  <dl class="note shortcuts">
+    <dt><span class="keys"><kbd class="cap" data-key="Control">&#8963;</kbd><kbd class="cap" data-key="Alt">&#8997;</kbd><kbd class="cap" data-key="Meta">&#8984;</kbd><kbd class="cap" data-key="KeyT">T</kbd></span></dt>
+    <dd>Fix the spelling, grammar and punctuation of the selected text.</dd>
+    <dt><span class="keys"><kbd class="cap" data-key="Control">&#8963;</kbd><kbd class="cap" data-key="Alt">&#8997;</kbd><kbd class="cap" data-key="Meta">&#8984;</kbd><kbd class="cap" data-key="KeyS">S</kbd></span></dt>
+    <dd>Take the AI slop out of the selected text, so it reads like you wrote it.</dd>
+    <dt><span class="keys"><kbd class="cap" data-key="Fn">fn</kbd><span class="hold">hold</span></span></dt>
+    <dd>Dictate. Let go, and your words land tidied wherever your cursor is.</dd>
+    <dt><span class="keys"><kbd class="cap" data-key="Meta">&#8984;</kbd><kbd class="cap" data-key="KeyZ">Z</kbd></span></dt>
+    <dd>Undo, if you liked it better before.</dd>
+    <dd class="aside">Change the shortcuts in Settings, from Tidy&rsquo;s menu-bar icon.</dd>
+  </dl>
 
-      <section>
-        <div class="h1" style="font-size:44px">About Tidy</div>
-        <p>Tidy is a macOS menu-bar app that fixes your writing in place. Select text in any app and press a global hotkey: <span class="kc">&#8963;&#8997;&#8984;T</span> tidies spelling, grammar, and punctuation; <span class="kc">&#8963;&#8997;&#8984;S</span> de-slops AI-generated text back into your own voice. Hold <span class="kc">fn</span> and speak to dictate: let go and your words land, tidied, wherever your cursor is. Corrections and transcription come from Apple&rsquo;s on-device models. Press <span class="kc">&#8984;Z</span> to undo. What you write and say never leaves your Mac.</p>
-      </section>
-
-      <section>
-        <h2>Download</h2>
-        <p>Open the DMG and drag <strong>Tidy</strong> into <strong>Applications</strong>, then launch it. Tidy is signed and notarized by Apple, so it opens without warnings. It lives in the menu bar, with no Dock icon.</p>
-      </section>
-
-      <section>
-        <h2>Requirements</h2>
-        <ul>
-          <li>macOS 26 (Tahoe) on Apple Silicon.</li>
-          <li>Apple Intelligence enabled for the on-device AI engine. If it&rsquo;s unavailable, Tidy falls back to spelling-only corrections via <code>NSSpellChecker</code>.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>First run</h2>
-        <p>Tidy needs Accessibility access to synthesize <span class="kc">&#8984;C</span> / <span class="kc">&#8984;V</span> in the frontmost app. On first trigger, or any time from <strong>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</strong>, grant Tidy access.</p>
-        <p>Voice notes also need the microphone. Tidy asks the first time you hold <span class="kc">fn</span>, or you can allow it from <strong>Getting Started</strong> or <strong>Settings</strong>.</p>
-      </section>
-
-      <section>
-        <h2>Usage</h2>
-        <p>Select text anywhere, then press a hotkey: <span class="kc">&#8963;&#8997;&#8984;T</span> to tidy, <span class="kc">&#8963;&#8997;&#8984;S</span> to de-slop. The selection is replaced in place with the corrected text. Rebind either hotkey from the menu-bar icon&rsquo;s <strong>Settings&hellip;</strong>. Choose light, dark, or system appearance from the switcher in Tidy&rsquo;s window.</p>
-        <p>To dictate, hold <span class="kc">fn</span> on its own and speak. A small pill reads <strong>Listening</strong>, its squiggle moving with your voice, for exactly as long as the microphone is on. Let go and Tidy transcribes what you said, drops the ums, the likes and the you-knows, tidies it, and pastes it where your cursor is. It never drops a &ldquo;not&rdquo;. Names and terms it mishears can be added under <strong>Words to listen for</strong> in Settings. Hold <span class="kc">fn</span> again straight away for the next note. Press any other key while holding <span class="kc">fn</span> to cancel, so <span class="kc">fn</span> shortcuts work as they always have. For the cleanest experience, set <strong>System Settings &rarr; Keyboard &rarr; Press &#127760; key to</strong> to <strong>Do Nothing</strong>.</p>
-      </section>
-
-      <section>
-        <h2>Privacy</h2>
-        <p>Nothing you type or say ever leaves the machine. Correction runs on device via Apple&rsquo;s Foundation Models framework, or the local spelling fallback, and voice notes are transcribed on device by Apple&rsquo;s Speech framework. The only network request Tidy makes is a daily check of its update feed on GitHub, so it can offer new versions; nothing you write or say goes with it. The microphone is on only while you hold <span class="kc">fn</span>, and audio is never stored. The usage counter shown in the window is stored locally in <code>UserDefaults</code> and is never transmitted.</p>
-      </section>
-
-      <section>
-        <h2>Known limitations</h2>
-        <ul>
-          <li>Requires an active text selection: Tidy has nothing to correct otherwise.</li>
-          <li>Hyperlinks, <strong>bold</strong>, and <em>italic</em> are preserved: Tidy re-attaches each after correcting, pasting back as an HTML fragment so the destination keeps its own typography. A run whose text the correction rewrote drops to plain.</li>
-          <li>Bulleted and numbered lists are left untouched, rather than flattened on the plain-text round-trip.</li>
-          <li>A handful of apps may reject the synthesized paste and no-op instead of replacing the selection.</li>
-          <li>Voice notes need a keyboard whose <span class="kc">fn</span> key reaches macOS, such as Apple&rsquo;s own. Many third-party keyboards handle <span class="kc">fn</span> inside the keyboard, so macOS never sees it.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Reporting issues</h2>
-        <p>Found a bug or have a request? <a href="https://github.com/greene-squares/tidy-releases/issues">Open an issue</a>. Include your macOS version, the app you were typing in, and what the text looked like before and after.</p>
-      </section>
-
-      <a href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg" class="btn" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:16px;border-radius:11px;padding:14px 24px;margin-top:2px"><svg viewBox="0 0 384 512" fill="currentColor" style="width:13px;height:16px;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download for Mac</a>
-
+  <section class="note">
+    <h2>Install</h2>
+    <div>
+      <p>Open the DMG and drag Tidy into Applications, then open it. It&rsquo;s signed and notarized by Apple, so it opens without a warning. Tidy lives in the menu bar, with no Dock icon.</p>
+      <p class="get"><a class="cap big" href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download for Mac</a><span>Free</span></p>
     </div>
-  </div>
+  </section>
 
-  <div style="border-top:1px solid var(--hair2)">
-    <div class="wrap footWrap">
-      <div style="display:flex;align-items:center;gap:10px"><div class="icon" style="width:22px;height:22px;border-radius:6px;font-size:10px;box-shadow:inset 0 0 0 1px var(--iconinset)">tT</div><div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:-0.03em">Tidy</div><div class="mono" style="font-size:11px;color:var(--ter)">By <a href="https://ericgreene.ie" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Eric Greene</a></div></div></div>
-      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><a href="about.html" class="nlink" style="font-size:13px">About</a><div class="theme-seg" role="group" aria-label="Theme"><button class="seg" type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button><button class="seg" type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button><button class="seg" type="button" data-theme-set="system" aria-label="Match system"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></svg></button></div></div>
+  <section class="note">
+    <h2>Needs</h2>
+    <div>
+      <p>macOS 26 or later on Apple Silicon, with Apple Intelligence turned on. Without Apple Intelligence, Tidy still fixes spelling, with the Mac&rsquo;s own spell checker.</p>
     </div>
-  </div>
+  </section>
 
-  <script src="app.js"></script>
+  <section class="note">
+    <h2>First run</h2>
+    <div>
+      <p>Tidy copies the selection and pastes the fix back, which needs Accessibility access. It asks the first time you press a shortcut, or you can allow it in <b>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</b>.</p>
+      <p>Voice notes also need the microphone. Tidy asks the first time you hold <kbd class="cap s" data-key="Fn">fn</kbd>.</p>
+    </div>
+  </section>
 
+  <section class="note">
+    <h2>Voice notes</h2>
+    <div>
+      <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> on its own and speak. A small pill says <b>Listening</b>, its squiggle moving with your voice, for exactly as long as the microphone is on. Let go and Tidy transcribes what you said, drops the ums, the likes and the you-knows, tidies it, and pastes it where your cursor is. It never drops a &ldquo;not&rdquo;.</p>
+      <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> again straight away for the next note. Press any other key while holding it to cancel, so <kbd class="cap s" data-key="Fn">fn</kbd> shortcuts work as they always have.</p>
+      <p>Names and terms it mishears can go under <b>Words to listen for</b> in Settings. For the smoothest hold, open <b>System Settings &rarr; Keyboard</b> and set &ldquo;Press &#127760; key to&rdquo; to <b>Do Nothing</b>.</p>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>Formatting</h2>
+    <div>
+      <p>Links, bold and italic survive. Tidy puts each back after fixing the text and pastes rich text, so the app keeps its own fonts. A run whose words were rewritten comes back plain. Bulleted and numbered lists are left alone.</p>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>Privacy</h2>
+    <div>
+      <p>Nothing you type or say leaves your Mac. Fixes come from Apple&rsquo;s on-device Foundation Models, or the Mac&rsquo;s spell checker, and voice notes are transcribed on device by Apple&rsquo;s Speech framework. The microphone is on only while you hold <kbd class="cap s" data-key="Fn">fn</kbd>, and the audio isn&rsquo;t kept.</p>
+      <p>The only network request Tidy makes is a daily check of its update feed on GitHub, so it can offer new versions. Nothing you write or say goes with it. The counts in Tidy&rsquo;s window stay on your Mac.</p>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>Limits</h2>
+    <div>
+      <ul>
+        <li>Tidy needs selected text to work on.</li>
+        <li>A few apps refuse a pasted replacement, and nothing changes.</li>
+        <li>Voice notes need a keyboard whose <kbd class="cap s" data-key="Fn">fn</kbd> key reaches macOS, such as Apple&rsquo;s. Many other keyboards handle <kbd class="cap s" data-key="Fn">fn</kbd> inside the keyboard, so macOS never sees it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>Issues</h2>
+    <div>
+      <p>Found a bug, or want something? <a class="u" href="https://github.com/greene-squares/tidy-releases/issues">Open an issue on GitHub</a>. Say which macOS version and app you were using, and what the text looked like before and after.</p>
+    </div>
+  </section>
+
+  <footer class="note foot">
+    <span></span>
+    <p>Made by <a class="u" href="https://ericgreene.ie">Eric Greene</a>.</p>
+  </footer>
+
+</article>
+</main>
+
+<script>
+  // The caps on this page are keys: press yours and they go down with it.
+  (function () {
+    var caps = document.querySelectorAll('.cap[data-key]');
+    function set(e, down) {
+      var key = e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta' ? e.key : e.code;
+      caps.forEach(function (c) { if (c.dataset.key === key) c.classList.toggle('down', down); });
+    }
+    addEventListener('keydown', function (e) { set(e, true); });
+    addEventListener('keyup', function (e) { set(e, false); });
+    addEventListener('blur', function () { caps.forEach(function (c) { c.classList.remove('down'); }); });
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,83 @@
+/* About Tidy: the notes that go with the drawing.
+
+   The same white page and faint construction lines as the keyboard: a column
+   between two hairline verticals, each note ruled off by a hairline that runs
+   on past the column and fades. Labels on the left, notes on the right. The
+   only things drawn solid are keycaps, the same caps as the keyboard's, and
+   they are real: press your own keys and the matching caps go down. */
+
+main { overflow-x: clip; }
+.sheet { position: relative; width: min(760px, 100% - 24px); margin: 0 auto; padding: 136px 0 80px; }
+.sheet::before {
+  content: ""; position: absolute; inset: 92px 0 24px; border-inline: 1px solid var(--rule); pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+}
+
+.intro { padding: 0 32px 44px; }
+.intro h1 { margin: 0 0 14px; font: 600 30px/1.2 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.intro p { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+
+/* A note: label, then text, ruled off above like a line on a plan. */
+.note { position: relative; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 28px; margin: 0; padding: 28px 32px; }
+.note::before {
+  content: ""; position: absolute; top: 0; left: -64px; right: -64px; border-top: 1px solid var(--rule); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+.note h2 { margin: 0; font: 500 13px/24px var(--sans); color: var(--muted); }
+.note p, .note ul { margin: 0 0 12px; line-height: 1.6; text-wrap: pretty; }
+.note div > :last-child { margin-bottom: 0; }
+.note ul { padding-left: 1.1em; }
+.note li + li { margin-top: 6px; }
+.note li::marker { color: var(--faint); }
+.note b { font-weight: 600; }
+a.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent); }
+/* Hovered, a link's underline turns into Tidy's squiggle. */
+a.u:hover { text-decoration-style: wavy; text-decoration-color: var(--red); text-decoration-skip-ink: none; }
+
+/* The shortcuts, keys on the left. */
+.shortcuts { row-gap: 14px; }
+.shortcuts dt, .shortcuts dd { margin: 0; min-height: 28px; display: flex; align-items: center; }
+.shortcuts dt { grid-column: 1; }
+.shortcuts dd { grid-column: 2; line-height: 1.45; }
+.shortcuts .aside { min-height: 0; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.keys { display: inline-flex; align-items: center; gap: 4px; }
+.hold { margin-left: 8px; font-size: 13px; color: var(--muted); }
+
+/* Keycaps: the keyboard's caps, small. */
+.cap {
+  display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 6px;
+  font: 500 13px/1 var(--sans); color: var(--legend);
+  background: linear-gradient(180deg, var(--cap-hi), var(--cap-lo));
+  box-shadow: 0 0 0 0.5px var(--cap-edge), 0 1px 0 0.5px var(--cap-drop), 0 2px 3px -1px rgba(0, 0, 0, 0.1);
+  transition: transform .09s ease, box-shadow .09s ease, background .09s ease, color .09s ease;
+}
+.cap.s { min-width: 22px; height: 21px; padding: 0 6px; border-radius: 5px; font-size: 11.5px; vertical-align: 1px; margin: 0 1px; }
+.cap.big { display: inline-flex; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.cap.big svg { width: 12px; height: 15px; margin-top: -2px; fill: currentColor; }
+.cap.big:hover { background: linear-gradient(180deg, var(--cap-hover)); }
+/* Down: it sinks and lights red from beneath, as on the keyboard. */
+.cap.down, .cap.big:active {
+  transform: translateY(1.5px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--red) var(--lit-hi), var(--cap-hi)), color-mix(in srgb, var(--red) var(--lit-lo), var(--cap-lo)));
+  box-shadow: 0 0 0 0.5px var(--cap-edge), inset 0 0 0 1px color-mix(in srgb, var(--red) 55%, transparent), inset 0 -3px 6px -2px color-mix(in srgb, var(--red) 35%, transparent);
+  color: var(--red); transition-duration: .05s;
+}
+.get { display: flex; align-items: center; gap: 14px; margin-top: 20px !important; }
+.get span { font-size: 13px; color: var(--muted); }
+
+.foot { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .sheet { padding-top: 100px; }
+  .sheet::before { top: 64px; }
+  .intro { padding: 0 20px 36px; }
+  .intro h1 { font-size: 25px; }
+  .intro p { font-size: 16px; }
+  .note { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 24px 20px; }
+  .shortcuts { grid-template-columns: 8rem minmax(0, 1fr); column-gap: 14px; row-gap: 12px; }
+  .shortcuts .aside { grid-column: 1 / -1; }
+  .foot > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cap { transition: none; } }

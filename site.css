@@ -1,0 +1,80 @@
+/* What every page of Tidy's site shares: the colours, the keycaps' tokens, and
+   the top bar with its wordmark. The keyboard (keyboard.css) and the About page
+   (about.css) build on these. */
+
+:root {
+  --page: #ffffff; --ink: #1d1d1f; --muted: #8e8e93; --faint: #b6b6bb;
+  --deck-hi: #ededef; --deck-lo: #dddee1; --deck-edge: rgba(0, 0, 0, 0.09);
+  --deck-shine: rgba(255, 255, 255, 0.8); --deck-shade: 0 1px 2px rgba(0, 0, 0, 0.05), 0 30px 60px -40px rgba(0, 0, 0, 0.3);
+  --cap-hi: #ffffff; --cap-lo: #f4f4f6; --cap-edge: rgba(0, 0, 0, 0.12); --cap-drop: rgba(0, 0, 0, 0.14);
+  --cap-hover: #fdfdfe, #efeff2; --cap-down: #f5f5f7, #ececef; --lit-hi: 5%; --lit-lo: 11%; --mark-edge: transparent;
+  --ghost: rgba(0, 0, 0, 0.1); --ghost-legend: rgba(0, 0, 0, 0.17); --ghost-hover: rgba(0, 0, 0, 0.025);
+  --legend: #2c2c2e; --legend-dim: rgba(60, 60, 67, 0.28);
+  --red: #e5372b; --sel: rgba(0, 122, 255, 0.2);
+  --rule: rgba(0, 0, 0, 0.075); --rule-focus: rgba(0, 0, 0, 0.2);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { --page: #000000; --ink: #f5f5f7; --muted: #8e8e93; --faint: #48484c; --red: #ff5a4e; --sel: rgba(10, 132, 255, 0.38); --rule: rgba(255, 255, 255, 0.09); --rule-focus: rgba(255, 255, 255, 0.24); color-scheme: dark;
+    --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
+    --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315; --lit-hi: 10%; --lit-lo: 18%; --mark-edge: rgba(255, 255, 255, 0.16);
+    --ghost: rgba(255, 255, 255, 0.12); --ghost-legend: rgba(255, 255, 255, 0.2); --ghost-hover: rgba(255, 255, 255, 0.03);
+    --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #000000; --ink: #f5f5f7; --muted: #8e8e93; --faint: #48484c; --red: #ff5a4e; --sel: rgba(10, 132, 255, 0.38); --rule: rgba(255, 255, 255, 0.09); --rule-focus: rgba(255, 255, 255, 0.24); color-scheme: dark;
+    --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
+    --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315; --lit-hi: 10%; --lit-lo: 18%; --mark-edge: rgba(255, 255, 255, 0.16);
+    --ghost: rgba(255, 255, 255, 0.12); --ghost-legend: rgba(255, 255, 255, 0.2); --ghost-hover: rgba(255, 255, 255, 0.03);
+    --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- The top: the wordmark and the pages on the left, Product Hunt and the
+   download on the right. Quiet grey text; only the wordmark is ink. ---------- */
+.top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; pointer-events: none; }
+.top a { pointer-events: auto; }
+.top nav { display: flex; align-items: center; gap: 22px; }
+.nl, .ph, .dl { display: inline-flex; align-items: center; font-size: 13px; color: var(--muted); white-space: nowrap; transition: color .2s ease; }
+.nl:hover, .ph:hover, .dl:hover, .nl[aria-current="page"] { color: var(--ink); }
+.ph { gap: 9px; }
+.ph .votes { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ph svg { width: 8px; height: 7px; fill: currentColor; }
+.dl { gap: 7px; }
+.dl svg { width: 11px; height: 13px; margin-top: -2px; fill: currentColor; }
+
+/* The wordmark: "Tidy" over Tidy's red squiggle. The squiggle sits just under
+   the baseline, where only the y's tail reaches. It breaks for the tail, in two
+   pieces: one under "Tid" that stops short of it, and one that picks up just
+   past it and runs on beyond the y. The gap is set in em from each piece's own
+   letters, so it follows the y wherever the font puts it. */
+.logo { display: inline-block; margin-right: 4px; padding: 2px 0.42em 2px 0; white-space: nowrap;
+  font: 600 16px/1 var(--display); letter-spacing: -0.025em; color: var(--ink); }
+.logo span { position: relative; }
+.logo span::after {
+  content: ""; position: absolute; top: calc(0.9375em + 0.6px); height: 3px; background: var(--red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .65 0 2.35 2 .65 4 2.35 6 .65' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 4px 3px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M-2 .65 0 2.35 2 .65 4 2.35 6 .65' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 4px 3px repeat-x;
+}
+.logo .t::after { left: 0; right: 0.04em; }
+.logo .y::after { left: 0.34em; right: -0.42em; }
+
+@media (max-width: 600px) {
+  .top { padding: 16px 18px; } .top nav { gap: 16px; }
+  .ph .pre { display: none; }
+}
+/* On a phone: the vote count alone, and "Download". */
+@media (max-width: 460px) {
+  .ph .name, .dl .mac { display: none; }
+}
