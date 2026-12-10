@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,monospace' font-size='30' font-weight='600' letter-spacing='-2' fill='%23f4f4f5'%3EtT%3C/text%3E%3Cpath d='M20 52 L24 48 L28 52 L32 48 L36 52 L40 48 L44 52' fill='none' stroke='%23e04b3f' stroke-width='2.4' stroke-linejoin='miter'/%3E%3C/svg%3E">
 <title>Tidy: fix grammar in any Mac app with one command</title>
-<meta name="description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text. On device, in a keystroke.">
+<meta name="description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text, and holding fn turns your voice into tidy text. All on device.">
 <link rel="canonical" href="https://greene-squares.github.io/tidy-releases/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://greene-squares.github.io/tidy-releases/">
 <meta property="og:title" content="Tidy: fix grammar in any Mac app with one command">
-<meta property="og:description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text. On device, in a keystroke.">
+<meta property="og:description" content="Fix grammar in any Mac app with one command. A second shortcut strips the AI slop out of text, and holding fn turns your voice into tidy text. All on device.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   (function () {
@@ -120,6 +120,7 @@
         </div>
         <div class="window c3 docsApp">
           <div class="titlebar docsBar">
+            <div class="lights"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span></div>
             <span class="docIcon"><svg viewBox="5.5 2.5 13 19"><path class="dpg" d="M6 2.5h7.5L18.5 7.5V20.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"/><path class="dfold" d="M13.5 2.5V6.5a1 1 0 0 0 1 1H18.5z"/><line class="dln" x1="8.5" y1="12" x2="15.5" y2="12"/><line class="dln" x1="8.5" y1="14.8" x2="15.5" y2="14.8"/><line class="dln" x1="8.5" y1="17.6" x2="13" y2="17.6"/></svg></span>
             <div class="docHead">
               <div class="docTitle">Weekly Update</div>
@@ -230,6 +231,7 @@
         </div>
         <div class="window c2 docsApp">
           <div class="titlebar docsBar">
+            <div class="lights"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span></div>
             <span class="docIcon"><svg viewBox="5.5 2.5 13 19"><path class="dpg" d="M6 2.5h7.5L18.5 7.5V20.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"/><path class="dfold" d="M13.5 2.5V6.5a1 1 0 0 0 1 1H18.5z"/><line class="dln" x1="8.5" y1="12" x2="15.5" y2="12"/><line class="dln" x1="8.5" y1="14.8" x2="15.5" y2="14.8"/><line class="dln" x1="8.5" y1="17.6" x2="13" y2="17.6"/></svg></span>
             <div class="docHead">
               <div class="docTitle">Onboarding Problem Definition</div>
@@ -313,6 +315,65 @@
           <div class="key kMod" style="flex-grow:1.3">&#8963;</div>
           <div class="key kMod" style="flex-grow:1.3">&#8997;</div>
           <div class="key kCmd" style="flex-grow:1.6">&#8984;</div>
+          <div class="key" style="flex-grow:7"></div>
+          <div class="key" style="flex-grow:1.6">&#8984;</div>
+          <div class="key" style="flex-grow:1.3">&#8997;</div>
+          <div class="key">&#8592;</div><div class="arrowStack"><div class="key half">&#8593;</div><div class="key half">&#8595;</div></div><div class="key">&#8594;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sectionHead">
+    <div class="h2">Or just <span style="color:var(--accent)">say it</span>.</div>
+    <p class="lede">Hold fn and talk. Let go and your words land wherever you&rsquo;re typing, with the ums gone and the grammar tidied. It&rsquo;s transcribed on your Mac, so your voice never leaves it.</p>
+    <div class="shortcutLine"><span class="kbdChip">fn</span><span class="holdLabel">hold</span></div>
+  </div>
+
+  <div class="wrap demoWrap voiceWrap">
+    <div class="demo voiceDemo">
+      <div class="voiceStage">
+        <div class="voiceSaid" aria-hidden="true">&ldquo;so um I think we should move the launch to thursday uh the design review isn&rsquo;t done yet&rdquo;</div>
+        <div class="window voiceWin notesApp">
+          <div class="titlebar notesBar">
+            <div class="lights"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span></div>
+            <div class="notesTitle"><div class="nt1">Notes</div><div class="nt2">65 notes</div></div>
+          </div>
+          <div class="editor">
+            <div class="vHead">Launch plan</div>
+            <div class="edGrid">
+              <div class="edLayer vBefore"><span class="caret"></span></div>
+              <div class="edLayer vAfter">I think we should move the launch to Thursday. The design review isn&rsquo;t done yet.<span class="caret"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="uToast uVoice"><span class="uWork vListen"><span class="procTitle vWave">Listening</span></span><span class="uWork vTidy"><span class="procTitle">Tidying</span></span><span class="uDone">15 words dictated</span></div>
+      </div>
+      <div class="kbd demo-kbd" aria-hidden="true">
+        <div class="krow fn">
+          <div class="key wide" style="flex-grow:1.5">esc</div>
+          <div class="key">F1</div><div class="key">F2</div><div class="key">F3</div><div class="key">F4</div><div class="key">F5</div><div class="key">F6</div><div class="key">F7</div><div class="key">F8</div><div class="key">F9</div><div class="key">F10</div><div class="key">F11</div><div class="key">F12</div>
+        </div>
+        <div class="krow">
+          <div class="key">&grave;</div><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key">0</div><div class="key">-</div><div class="key">=</div><div class="key wide" style="flex-grow:1.8">&#9003;</div>
+        </div>
+        <div class="krow">
+          <div class="key wide" style="flex-grow:1.6">&#8677;</div>
+          <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div><div class="key">[</div><div class="key">]</div><div class="key">\</div>
+        </div>
+        <div class="krow">
+          <div class="key wide" style="flex-grow:1.9">&#8682;</div>
+          <div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div><div class="key">;</div><div class="key">'</div><div class="key wide" style="flex-grow:2.1">&#8617;</div>
+        </div>
+        <div class="krow">
+          <div class="key wide" style="flex-grow:2.5">&#8679;</div>
+          <div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div><div class="key">B</div><div class="key">N</div><div class="key">M</div><div class="key">,</div><div class="key">.</div><div class="key">/</div><div class="key wide" style="flex-grow:2.5">&#8679;</div>
+        </div>
+        <div class="krow">
+          <div class="key wide kFn" style="flex-grow:1.2">fn</div>
+          <div class="key" style="flex-grow:1.3">&#8963;</div>
+          <div class="key" style="flex-grow:1.3">&#8997;</div>
+          <div class="key" style="flex-grow:1.6">&#8984;</div>
           <div class="key" style="flex-grow:7"></div>
           <div class="key" style="flex-grow:1.6">&#8984;</div>
           <div class="key" style="flex-grow:1.3">&#8997;</div>

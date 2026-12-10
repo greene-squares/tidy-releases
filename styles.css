@@ -160,7 +160,12 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
 .fillic { fill: currentColor; stroke: none; }
 .glyph { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 
-.notesBar { height: 44px; gap: 8px; padding: 0 12px; background: var(--winbg); }
+/* Every card's header is the same native macOS 26 toolbar: one height, the
+   window's own background, and the window buttons at the same inset. When
+   the cards rotate, differing headers made the buttons hop 3px between apps
+   and left Docs looking like a web page dropped into a stack of windows. */
+.msgBar, .notesBar, .docsBar { flex: none; height: 52px; padding: 0 12px 0 20px; background: var(--winbg); }
+.notesBar { gap: 8px; }
 .chip { width: 26px; height: 26px; padding: 5px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--winmuted); background: transparent; border: none; flex: none; cursor: default; }
 .notesBar .chip { background: color-mix(in srgb, var(--winink) 5%, transparent); }
 .notesTitle { display: flex; flex-direction: column; line-height: 1.05; margin-left: 2px; }
@@ -170,7 +175,7 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
 .tbDiv { width: 1px; height: 20px; background: var(--winline); margin: 0 3px; flex: none; }
 .tbGroup { display: flex; align-items: center; gap: 4px; }
 
-.msgBar { height: 38px; gap: 10px; }
+.msgBar { gap: 12px; }
 .msgTo { font-size: 12.5px; font-weight: 600; color: var(--winink); }
 .msgSub { color: var(--winmuted); font-weight: 500; }
 .fmtBar { display: flex; align-items: center; gap: 3px; height: 32px; padding: 0 16px; color: var(--winmuted); border-bottom: 1px solid var(--winline); flex: none; }
@@ -185,9 +190,7 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
 .cSpacer { flex: 1; }
 .send { width: 36px; height: 30px; padding: 6px 8px; color: #fff; background: #1c1c1e; border-radius: 8px; }
 .docsApp { background: var(--winbg); }
-/* No traffic lights on this card — Docs is a browser app — so the icon needs
-   its own left inset clear of the window's rounded corner. */
-.docsBar { height: 48px; gap: 10px; padding: 0 14px 0 20px; background: var(--winbg); }
+.docsBar { gap: 12px; padding-right: 14px; }
 /* viewBox is cropped to the artwork (5.5 2.5 13 19) so this box is the glyph
    itself, sized to match the 26px collaborator avatars beside it. A square
    viewBox would letterbox inside the box and cap the drawn height instead. */
@@ -428,12 +431,12 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
 
   .editor { font-size: 14px; padding: 10px 16px; line-height: 1.5; }
 
-  .notesBar { height: 40px; padding: 0 10px; gap: 6px; }
+  .msgBar, .notesBar, .docsBar { height: 44px; padding: 0 10px 0 14px; }
+  .notesBar { gap: 6px; }
   .nt1 { font-size: 12px; }
   .nt2 { font-size: 9.5px; }
   .chip { width: 22px; height: 22px; padding: 4px; }
 
-  .msgBar { height: 34px; }
   .msgTo { font-size: 11.5px; }
   .fmtBar { height: 28px; padding: 0 12px; }
   .fchip { width: 21px; height: 21px; }
@@ -442,7 +445,7 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
   .cbtn { width: 26px; height: 26px; padding: 5px; }
   .send { width: 32px; height: 26px; }
 
-  .docsBar { height: 42px; padding: 0 12px 0 14px; gap: 8px; }
+  .docsBar { gap: 8px; }
   .docMenu, .docPeople { display: none; }
   /* The spacer competes with docHead for free space and truncates the
      title early; without it the full title fits. */
@@ -479,4 +482,59 @@ html:not([data-theme="light"]) .mention { color: #9ad0f8; background: rgba(154,2
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .ph-light { display: block; }
   :root:not([data-theme="dark"]) .ph-dark  { display: none; }
+}
+
+/* Voice notes. One card on its own 12s clock rather than a third carousel: the
+   story is a single hold, not three apps. fn goes down at 8%, the pill listens
+   while what you said appears above the note, fn comes up at 52%, and the
+   clean sentence lands at 60%, the way the app pastes it: all at once, after
+   the tidy pass, never word by word. */
+.voiceWrap { padding-top: 30px; }
+.voiceDemo { --vw-l: 100px; --vw-t: 84px; --vw-d: 150px; }
+.holdLabel { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ter); margin-left: 6px; }
+.voiceStage { position: relative; width: 100%; max-width: 800px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.voiceSaid { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.55; color: var(--sec); max-width: 56ch; text-align: center; text-wrap: balance; min-height: 3.1em; opacity: 0; animation: vSaid 12s ease-in-out infinite; }
+.voiceWin { position: relative; width: 100%; min-height: 196px; display: flex; flex-direction: column; }
+.voiceWin .editor { padding: 16px 26px 30px; }
+.vHead { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--winink); margin-bottom: 6px; }
+.vBefore { animation: vBefore 12s linear infinite; }
+.vAfter { opacity: 0; animation: vAfter 12s linear infinite; }
+.uVoice { animation: vPill 12s ease-in-out infinite; }
+.uVoice .vListen { animation: vListen 12s ease-in-out infinite; }
+.uVoice .vTidy { opacity: 0; animation: vTidy 12s ease-in-out infinite; }
+.uVoice .uDone { opacity: 0; animation: vDone 12s ease-in-out infinite; }
+/* The squiggle swells and settles with the voice, as the app's does. */
+.vWave::after { transform-origin: center; animation: procWave .3s linear infinite, vLoud 1.4s ease-in-out infinite; }
+.demo-kbd .key.kFn { animation: vFnKey 12s ease-in-out infinite; }
+
+@keyframes vFnKey {
+  0%, 7.8% { transform:none; background:linear-gradient(var(--key-a),var(--key-b)); color:var(--key-dim); box-shadow:var(--key-shadow); }
+  8%, 52% { transform:translateY(1.5px); background:linear-gradient(#e04b3f,#b8342a); color:#fff; box-shadow: inset 0 1px 3px rgba(0,0,0,0.28), 0 0 0 1px #a02b22, 0 0 16px rgba(224,75,63,0.6); }
+  52.3%, 100% { transform:none; background:linear-gradient(var(--key-a),var(--key-b)); color:var(--key-dim); box-shadow:var(--key-shadow); }
+}
+@keyframes vPill {
+  0%, 7.5% { opacity:0; transform:translateX(-50%) scale(0.94); width:var(--vw-l) }
+  8.5%, 52% { opacity:1; transform:translateX(-50%) scale(1); width:var(--vw-l) }
+  53%, 60% { opacity:1; transform:translateX(-50%) scale(1); width:var(--vw-t) }
+  61%, 86% { opacity:1; transform:translateX(-50%) scale(1); width:var(--vw-d) }
+  89%, 100% { opacity:0; transform:translateX(-50%) scale(0.94); width:var(--vw-d) }
+}
+@keyframes vListen { 0%, 52% { opacity:1 } 52.7%, 100% { opacity:0 } }
+@keyframes vTidy { 0%, 52.5% { opacity:0 } 53.2%, 60% { opacity:1 } 60.7%, 100% { opacity:0 } }
+@keyframes vDone { 0%, 61% { opacity:0 } 61.8%, 100% { opacity:1 } }
+@keyframes vSaid { 0%, 9% { opacity:0 } 15%, 58% { opacity:1 } 62%, 86% { opacity:0.45 } 89%, 100% { opacity:0 } }
+@keyframes vBefore { 0%, 59.9% { opacity:1 } 60%, 94.9% { opacity:0 } 95%, 100% { opacity:1 } }
+@keyframes vAfter { 0%, 59.9% { opacity:0 } 60%, 92% { opacity:1 } 94.9%, 100% { opacity:0 } }
+@keyframes vLoud { 0%, 100% { transform:scaleY(0.5) } 18% { transform:scaleY(1.4) } 33% { transform:scaleY(0.8) } 52% { transform:scaleY(1.6) } 70% { transform:scaleY(0.6) } 85% { transform:scaleY(1.2) } }
+
+/* Still, the section shows where the hold ends up: what was said, and the
+   tidy sentence it became. */
+@media (prefers-reduced-motion: reduce) {
+  .voiceSaid { opacity: 0.6; }
+  .vBefore { opacity: 0; }
+  .vAfter { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .voiceSaid { font-size: 12.5px; }
+  .voiceWin .editor { padding: 14px 20px 28px; }
 }

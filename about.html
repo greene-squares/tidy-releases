@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,monospace' font-size='30' font-weight='600' letter-spacing='-2' fill='%23f4f4f5'%3EtT%3C/text%3E%3Cpath d='M20 52 L24 48 L28 52 L32 48 L36 52 L40 48 L44 52' fill='none' stroke='%23e04b3f' stroke-width='2.4' stroke-linejoin='miter'/%3E%3C/svg%3E">
 <title>About Tidy</title>
-<meta name="description" content="How Tidy works, why it's built this way, and how to install it. Two shortcuts that fix your writing in place, on device.">
+<meta name="description" content="How Tidy works, why it's built this way, and how to install it. Two shortcuts that fix your writing in place, and fn to dictate it, all on device.">
 <link rel="canonical" href="https://greene-squares.github.io/tidy-releases/about.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://greene-squares.github.io/tidy-releases/about.html">
 <meta property="og:title" content="About Tidy">
-<meta property="og:description" content="How Tidy works, why it's built this way, and how to install it. Two shortcuts that fix your writing in place, on device.">
+<meta property="og:description" content="How Tidy works, why it's built this way, and how to install it. Two shortcuts that fix your writing in place, and fn to dictate it, all on device.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   (function () {
@@ -38,7 +38,7 @@
 
       <section>
         <div class="h1" style="font-size:44px">About Tidy</div>
-        <p>Tidy is a macOS menu-bar app that fixes your writing in place. Select text in any app and press a global hotkey: <span class="kc">&#8963;&#8997;&#8984;T</span> tidies spelling, grammar, and punctuation; <span class="kc">&#8963;&#8997;&#8984;S</span> de-slops AI-generated text back into your own voice. Corrections come from Apple&rsquo;s on-device model. Press <span class="kc">&#8984;Z</span> to undo. Tidy runs entirely offline: no network calls, ever.</p>
+        <p>Tidy is a macOS menu-bar app that fixes your writing in place. Select text in any app and press a global hotkey: <span class="kc">&#8963;&#8997;&#8984;T</span> tidies spelling, grammar, and punctuation; <span class="kc">&#8963;&#8997;&#8984;S</span> de-slops AI-generated text back into your own voice. Hold <span class="kc">fn</span> and speak to dictate: let go and your words land, tidied, wherever your cursor is. Corrections and transcription come from Apple&rsquo;s on-device models. Press <span class="kc">&#8984;Z</span> to undo. Tidy runs entirely offline: no network calls, ever.</p>
       </section>
 
       <section>
@@ -57,16 +57,18 @@
       <section>
         <h2>First run</h2>
         <p>Tidy needs Accessibility access to synthesize <span class="kc">&#8984;C</span> / <span class="kc">&#8984;V</span> in the frontmost app. On first trigger, or any time from <strong>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</strong>, grant Tidy access.</p>
+        <p>Voice notes also need the microphone. Tidy asks the first time you hold <span class="kc">fn</span>, or you can allow it from <strong>Getting Started</strong> or <strong>Settings</strong>.</p>
       </section>
 
       <section>
         <h2>Usage</h2>
         <p>Select text anywhere, then press a hotkey: <span class="kc">&#8963;&#8997;&#8984;T</span> to tidy, <span class="kc">&#8963;&#8997;&#8984;S</span> to de-slop. The selection is replaced in place with the corrected text. Rebind either hotkey from the menu-bar icon&rsquo;s <strong>Settings&hellip;</strong>. Choose light, dark, or system appearance from the switcher in Tidy&rsquo;s window.</p>
+        <p>To dictate, hold <span class="kc">fn</span> on its own and speak. A small pill reads <strong>Listening</strong>, its squiggle moving with your voice, for exactly as long as the microphone is on. Let go and Tidy transcribes what you said, drops the ums and uhs, tidies it, and pastes it where your cursor is. Hold <span class="kc">fn</span> again straight away for the next note. Press any other key while holding <span class="kc">fn</span> to cancel, so <span class="kc">fn</span> shortcuts work as they always have. For the cleanest experience, set <strong>System Settings &rarr; Keyboard &rarr; Press &#127760; key to</strong> to <strong>Do Nothing</strong>.</p>
       </section>
 
       <section>
         <h2>Privacy</h2>
-        <p>Nothing you type ever leaves the machine. Correction runs on device via Apple&rsquo;s Foundation Models framework, or the local spelling fallback; there is no network dependency anywhere in the app. The usage counter shown in the window is stored locally in <code>UserDefaults</code> and is never transmitted.</p>
+        <p>Nothing you type or say ever leaves the machine. Correction runs on device via Apple&rsquo;s Foundation Models framework, or the local spelling fallback, and voice notes are transcribed on device by Apple&rsquo;s Speech framework; there is no network dependency anywhere in the app. The microphone is on only while you hold <span class="kc">fn</span>, and audio is never stored. The usage counter shown in the window is stored locally in <code>UserDefaults</code> and is never transmitted.</p>
       </section>
 
       <section>
@@ -76,6 +78,7 @@
           <li>Hyperlinks, <strong>bold</strong>, and <em>italic</em> are preserved: Tidy re-attaches each after correcting, pasting back as an HTML fragment so the destination keeps its own typography. A run whose text the correction rewrote drops to plain.</li>
           <li>Bulleted and numbered lists are left untouched, rather than flattened on the plain-text round-trip.</li>
           <li>A handful of apps may reject the synthesized paste and no-op instead of replacing the selection.</li>
+          <li>Voice notes need a keyboard whose <span class="kc">fn</span> key reaches macOS, such as Apple&rsquo;s own. Many third-party keyboards handle <span class="kc">fn</span> inside the keyboard, so macOS never sees it.</li>
         </ul>
       </section>
 
