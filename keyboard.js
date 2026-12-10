@@ -412,14 +412,14 @@
   function glow(p, x, y, now) {
     const fade = p.held ? 1 : Math.max(0, 1 - (now - p.up) / 700);
     if (!fade) return 0;
-    const d = Math.hypot(x - p.cx, y - p.cy) / (140 * reach);
+    const d = Math.hypot(x - p.cx, y - p.cy) / (105 * reach);
     return fade * Math.min(1, (now - p.t0) / 180) * Math.exp(-d * d);
   }
   // The ripple: a ring running out from under the key.
   function ripple(p, x, y, now) {
     if (reduce) return 0;
     const t = (now - p.t0) / 1000, band = (Math.hypot(x - p.cx, y - p.cy) - t * SPEED) / 50;
-    return Math.exp(-band * band) * Math.exp(-t * 1.1) * 0.85;
+    return Math.exp(-band * band) * Math.exp(-t * 1.8) * 0.5;
   }
   // Light at a point, read smoothly from the grid.
   function lightNear(x, y) {
@@ -445,8 +445,8 @@
         let a = 0;
         for (const p of pulses) a = Math.max(a, glow(p, x, y, now), ripple(p, x, y, now));
         lightAt[j * mw + i] = a;
-        const v = a * Math.exp(-outside(x, y) / (46 * reach));
-        d[(j * mw + i) * 4 + 3] = Math.min(255, v * 190);
+        const v = a * Math.exp(-outside(x, y) / (34 * reach));
+        d[(j * mw + i) * 4 + 3] = Math.min(255, v * 140);
         if (v > 0.02) any = true;
       }
     }
@@ -454,10 +454,10 @@
       mctx.putImageData(mimg, 0, 0);
       // 2. The rows, whole, swelling where the light is.
       uctx.strokeStyle = red();
-      uctx.lineWidth = 1.3;
+      uctx.lineWidth = 1.1;
       uctx.lineCap = 'round';
       uctx.lineJoin = 'round';
-      const swell = 4 + 3 * voice;
+      const swell = 2.5 + 2 * voice;
       for (let row = ROWS / 2; row < H; row += ROWS) {
         uctx.beginPath();
         for (let x = 0; x <= W; x += 3) {

@@ -13,7 +13,8 @@
   --deck-hi: #ededef; --deck-lo: #dddee1; --deck-edge: rgba(0, 0, 0, 0.09);
   --deck-shine: rgba(255, 255, 255, 0.8); --deck-shade: 0 1px 2px rgba(0, 0, 0, 0.05), 0 30px 60px -40px rgba(0, 0, 0, 0.3);
   --cap-hi: #ffffff; --cap-lo: #f4f4f6; --cap-edge: rgba(0, 0, 0, 0.12); --cap-drop: rgba(0, 0, 0, 0.14);
-  --cap-hover: #fdfdfe, #efeff2; --cap-down: #f5f5f7, #ececef;
+  --cap-hover: #fdfdfe, #efeff2; --cap-down: #f5f5f7, #ececef; --lit-hi: 5%; --lit-lo: 11%; --mark-edge: transparent;
+  --ghost: rgba(0, 0, 0, 0.1); --ghost-legend: rgba(0, 0, 0, 0.17); --ghost-hover: rgba(0, 0, 0, 0.025);
   --legend: #2c2c2e; --legend-dim: rgba(60, 60, 67, 0.28);
   --red: #e5372b; --sel: rgba(0, 122, 255, 0.2);
   --rule: rgba(0, 0, 0, 0.075); --rule-focus: rgba(0, 0, 0, 0.2);
@@ -25,14 +26,16 @@
     --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
     --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
     --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
-    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315;
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315; --lit-hi: 10%; --lit-lo: 18%; --mark-edge: rgba(255, 255, 255, 0.16);
+    --ghost: rgba(255, 255, 255, 0.12); --ghost-legend: rgba(255, 255, 255, 0.2); --ghost-hover: rgba(255, 255, 255, 0.03);
     --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --page: #000000; --ink: #f5f5f7; --muted: #8e8e93; --faint: #48484c; --red: #ff5a4e; --sel: rgba(10, 132, 255, 0.38); --rule: rgba(255, 255, 255, 0.09); --rule-focus: rgba(255, 255, 255, 0.24); color-scheme: dark;
     --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
     --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
     --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
-    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315;
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315; --lit-hi: 10%; --lit-lo: 18%; --mark-edge: rgba(255, 255, 255, 0.16);
+    --ghost: rgba(255, 255, 255, 0.12); --ghost-legend: rgba(255, 255, 255, 0.2); --ghost-hover: rgba(255, 255, 255, 0.03);
     --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
 }
 
@@ -92,8 +95,8 @@ main { min-height: 100svh; width: 100%; overflow-x: clip; display: flex; flex-di
 .kb {
   container-type: inline-size; width: 100%;
   padding: clamp(8px, 1.7vw, 18px); border-radius: clamp(12px, 2vw, 22px);
-  background: linear-gradient(180deg, var(--deck-hi), var(--deck-lo));
-  box-shadow: inset 0 1px 0 var(--deck-shine), inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 0 0 0.5px var(--deck-edge), var(--deck-shade);
+  /* Only an outline. Filled with the page, so the light stays under it. */
+  background: var(--page); box-shadow: inset 0 0 0 1px var(--ghost);
   user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
 /* ---- The app's pill: "Tidying", "De-slopping", "Listening" ------------------------- */
@@ -130,10 +133,19 @@ main { min-height: 100svh; width: 100%; overflow-x: clip; display: flex; flex-di
 }
 .k.on { color: var(--legend); }
 .k:hover { background: linear-gradient(180deg, var(--cap-hover)); }
+/* The keyboard as a drawing: every key Tidy doesn't use is a faint outline, so
+   the keyboard fades to a sketch and the keys that matter stay real. */
+.k:not(.on) { background: transparent; box-shadow: inset 0 0 0 1px var(--ghost); color: var(--ghost-legend); }
+.k:not(.on):not(.down):hover { background: var(--ghost-hover); }
+/* A pressed key sinks for real, and the cap lights red from beneath: the light
+   shows through its edge and tints it. The deck around it stays unlit. */
 .k.down {
-  transform: translateY(0.09cqw); background: linear-gradient(180deg, var(--cap-down));
-  box-shadow: 0 0 0 0.5px var(--cap-edge), 0 0 0 0.5px var(--cap-drop);
+  transform: translateY(0.2cqw);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--red) var(--lit-hi), var(--cap-hi)), color-mix(in srgb, var(--red) var(--lit-lo), var(--cap-lo)));
+  box-shadow: 0 0 0 0.5px var(--cap-edge), inset 0 0 0 max(1px, 0.13cqw) color-mix(in srgb, var(--red) 55%, transparent),
+    inset 0 -0.5cqw 1cqw -0.3cqw color-mix(in srgb, var(--red) 35%, transparent);
   color: var(--red);
+  transition-duration: .05s;
 }
 
 /* Legends */
@@ -168,22 +180,31 @@ main { min-height: 100svh; width: 100%; overflow-x: clip; display: flex; flex-di
 .modes kbd + kbd { margin-left: -1px; }
 .modes:not(:focus-within) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- The download: there if you look for it ----------------------------------------- */
-.ph { position: fixed; z-index: 2; top: 22px; left: 28px; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); transition: color .2s ease; }
-.ph:hover { color: var(--ink); }
+/* ---- The top: a tiny logo, and two quiet links ---------------------------------------- */
+.top { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 28px; pointer-events: none; }
+.top a { pointer-events: auto; }
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+.mark { width: 20px; height: 20px; border-radius: 4.7px; box-shadow: 0 0 0 0.5px var(--mark-edge); }
+.mark rect { fill: #0a0a0b; }
+.mark text { fill: #f4f4f5; font: 600 30px ui-monospace, Menlo, monospace; letter-spacing: -2px; }
+.mark path { fill: none; stroke: #e04b3f; stroke-width: 3.2; stroke-linejoin: miter; }
+.links { display: flex; align-items: center; gap: 26px; }
+.ph, .dl { display: inline-flex; align-items: center; font-size: 13px; color: var(--muted); transition: color .2s ease; }
+.ph { gap: 9px; }
+.ph:hover, .dl:hover { color: var(--ink); }
 .ph .votes { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .ph svg { width: 8px; height: 7px; fill: currentColor; }
-.dl { position: fixed; z-index: 2; top: 22px; right: 28px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); transition: color .2s ease; }
-.dl:hover { color: var(--ink); }
+.dl { gap: 7px; }
 .dl svg { width: 11px; height: 13px; margin-top: -2px; fill: currentColor; }
 
 @media (max-width: 600px) {
   .modes { flex-direction: column; align-items: center; gap: 0; }
-  .ph { left: 18px; } .dl { right: 18px; }
+  .top { padding: 16px 18px; } .links { gap: 16px; }
   /* Half a keyboard, big enough to press, cut off by the screen's right edge. */
   .stage { align-self: flex-start; width: calc((100vw - 40px) * 2.05); }
   .ph .pre { display: none; }
 }
+@media (max-width: 420px) { .logo span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .line .text, .k { transition: none; }
   .caret { animation: none; }
