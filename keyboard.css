@@ -1,0 +1,190 @@
+/* Tidy's home page: the website is a keyboard.
+
+   A white keyboard (a dark one in dark mode), a text field drawn in faint
+   hairlines above it, and nothing else that asks for attention. The keys Tidy
+   uses keep their legends; the rest recede. Press one, on your own keyboard
+   or on this one, and it sinks with its legend lit red while Tidy's waves
+   light up beneath the keyboard. The shortcuts play themselves slowly, one key
+   at a time, so the page shows how they're pressed. The keyboard is drawn in
+   CSS and sized in container units, so it scales as one piece. */
+
+:root {
+  --page: #ffffff; --ink: #1d1d1f; --muted: #8e8e93; --faint: #b6b6bb;
+  --deck-hi: #ededef; --deck-lo: #dddee1; --deck-edge: rgba(0, 0, 0, 0.09);
+  --deck-shine: rgba(255, 255, 255, 0.8); --deck-shade: 0 1px 2px rgba(0, 0, 0, 0.05), 0 30px 60px -40px rgba(0, 0, 0, 0.3);
+  --cap-hi: #ffffff; --cap-lo: #f4f4f6; --cap-edge: rgba(0, 0, 0, 0.12); --cap-drop: rgba(0, 0, 0, 0.14);
+  --cap-hover: #fdfdfe, #efeff2; --cap-down: #f5f5f7, #ececef;
+  --legend: #2c2c2e; --legend-dim: rgba(60, 60, 67, 0.28);
+  --red: #e5372b; --sel: rgba(0, 122, 255, 0.2);
+  --rule: rgba(0, 0, 0, 0.075); --rule-focus: rgba(0, 0, 0, 0.2);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { --page: #000000; --ink: #f5f5f7; --muted: #8e8e93; --faint: #48484c; --red: #ff5a4e; --sel: rgba(10, 132, 255, 0.38); --rule: rgba(255, 255, 255, 0.09); --rule-focus: rgba(255, 255, 255, 0.24); color-scheme: dark;
+    --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
+    --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315;
+    --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #000000; --ink: #f5f5f7; --muted: #8e8e93; --faint: #48484c; --red: #ff5a4e; --sel: rgba(10, 132, 255, 0.38); --rule: rgba(255, 255, 255, 0.09); --rule-focus: rgba(255, 255, 255, 0.24); color-scheme: dark;
+    --deck-hi: #2e2f33; --deck-lo: #242528; --deck-edge: rgba(255, 255, 255, 0.07);
+    --deck-shine: rgba(255, 255, 255, 0.1); --deck-shade: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    --cap-hi: #1f1f22; --cap-lo: #18181a; --cap-edge: rgba(255, 255, 255, 0.07); --cap-drop: rgba(0, 0, 0, 0.6);
+    --cap-hover: #242427, #1c1c1f; --cap-down: #161618, #131315;
+    --legend: rgba(255, 255, 255, 0.92); --legend-dim: rgba(235, 235, 245, 0.26); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* main clips the light that spills past the screen's edges (on body it would
+   reach the viewport, and phones would zoom out to fit it). */
+main { min-height: 100svh; width: 100%; overflow-x: clip; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 20px 48px; }
+
+/* ---- The line the keyboard writes ------------------------------------------- */
+/* The field: a text input drawn like a plan. No fill: four hairlines in the
+   faintest grey that run on past the corners and fade, like construction
+   lines. Clicking in darkens them a little. As wide as the keyboard, so the
+   two read as one drawing. */
+.line {
+  position: relative; z-index: 1;
+  width: min(780px, 100%, max(520px, (100svh - 420px) * 2.5));
+  margin: 0 0 clamp(30px, 5vh, 50px); padding: 16px 18px;
+  font: 400 16px/1.55 var(--sans); letter-spacing: -0.008em; text-align: left; cursor: text;
+}
+.line::before, .line::after { content: ""; position: absolute; z-index: -1; pointer-events: none; transition: border-color .2s ease; }
+.line::before {
+  inset: 0 -64px; border-block: 1px solid var(--rule);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+.line::after {
+  inset: -32px 0; border-inline: 1px solid var(--rule);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.line:focus-within::before, .line:focus-within::after { border-color: var(--rule-focus); }
+.line .text { display: inline; outline: none; white-space: pre-wrap; }
+.line:focus-within .caret { display: none; }
+.line .text:empty::after { content: "\200b"; }
+.line { min-height: calc(3.1em + 32px); }
+.line ::selection { background: var(--sel); }
+.line .text { transition: opacity .2s ease, filter .2s ease; }
+/* The selection, as macOS draws it: all at once, line by line. */
+.line .hl { padding: 0.06em 0; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.line.sel .hl { background: var(--sel); }
+.line.sel .caret { animation: none; opacity: 0; }
+.line.out .text { opacity: 0; filter: blur(5px); }
+.line .err { text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-skip-ink: none; }
+.line .heard { color: var(--muted); }
+.line .filler { color: var(--faint); text-decoration: line-through; }
+.caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 2px; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- The keyboard ---------------------------------------------------------------- */
+.kb {
+  container-type: inline-size; width: 100%;
+  padding: clamp(8px, 1.7vw, 18px); border-radius: clamp(12px, 2vw, 22px);
+  background: linear-gradient(180deg, var(--deck-hi), var(--deck-lo));
+  box-shadow: inset 0 1px 0 var(--deck-shine), inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 0 0 0.5px var(--deck-edge), var(--deck-shade);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+/* ---- The app's pill: "Tidying", "De-slopping", "Listening" ------------------------- */
+.hud { position: relative; z-index: 1; height: 76px; display: grid; place-items: end center; }
+.pill {
+  display: grid; justify-items: center; padding: 9px 16px; border-radius: 13px;
+  background: #17171a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 30px -14px rgba(0, 0, 0, 0.38);
+  color: #f4f4f5; font: 500 13.5px/24px var(--sans);
+  opacity: 0; transform: scale(0.96) translateY(-4px); transform-origin: 50% 0; transition: opacity .22s ease-out, transform .22s ease-out;
+}
+.hud.on .pill { opacity: 1; transform: none; }
+.pill .title { height: 24px; white-space: nowrap; }
+.hud.note .squig { visibility: hidden; height: 4px; }
+.pill .squig { display: block; height: 10px; margin: -6px -12px -2px; overflow: visible;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.pill path { fill: none; stroke: #e04b3f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Light from under the keyboard: a canvas behind it, larger than it, so the
+   deck hides the light and only what spills past its edges shows. */
+.stage { position: relative; width: min(780px, 100%, max(520px, (100svh - 420px) * 2.5)); }
+.under { position: absolute; pointer-events: none; z-index: 0; }
+.kb { position: relative; z-index: 1; }
+.rows { --gap: 0.72cqw; --u: calc((100cqw - 13.5 * var(--gap)) / 14.5); display: flex; flex-direction: column; gap: var(--gap); }
+.row { display: flex; gap: var(--gap); }
+
+.k {
+  position: relative; flex: none; display: block; overflow: hidden;
+  width: calc(var(--w, 1) * var(--u) + (var(--w, 1) - 1) * var(--gap)); height: var(--u);
+  border-radius: calc(var(--u) * 0.12);
+  background: linear-gradient(180deg, var(--cap-hi), var(--cap-lo));
+  box-shadow: 0 0 0 0.5px var(--cap-edge), 0 max(1px, 0.1cqw) 0 0.5px var(--cap-drop), 0 0.25cqw 0.4cqw -0.15cqw rgba(0, 0, 0, 0.1);
+  color: var(--legend-dim); font-family: var(--sans); cursor: pointer;
+  transition: transform .09s ease, box-shadow .09s ease, background .09s ease, color .09s ease;
+}
+.k.on { color: var(--legend); }
+.k:hover { background: linear-gradient(180deg, var(--cap-hover)); }
+.k.down {
+  transform: translateY(0.09cqw); background: linear-gradient(180deg, var(--cap-down));
+  box-shadow: 0 0 0 0.5px var(--cap-edge), 0 0 0 0.5px var(--cap-drop);
+  color: var(--red);
+}
+
+/* Legends */
+.lc, .ld, .lw, .ls, .tri { z-index: 1; }
+.lc { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--u) * 0.26); font-weight: 400; }
+.ld { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 0.04); font-size: calc(var(--u) * 0.19); line-height: 1; }
+.lw, .ls { position: absolute; line-height: 1; white-space: nowrap; }
+.lw { bottom: calc(var(--u) * 0.13); font-size: calc(var(--u) * 0.15); letter-spacing: 0.01em; }
+.ls { top: calc(var(--u) * 0.12); font-size: calc(var(--u) * 0.21); }
+.lw.l { left: calc(var(--u) * 0.14); } .ls.l { right: calc(var(--u) * 0.14); }
+.lw.r { right: calc(var(--u) * 0.14); } .ls.r { left: calc(var(--u) * 0.14); }
+.k[data-code="Fn"] .ls.r { left: auto; right: calc(var(--u) * 0.14); font-size: calc(var(--u) * 0.17); }
+.globe { display: block; width: calc(var(--u) * 0.22); height: calc(var(--u) * 0.22); fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* Arrow keys: an inverted T, each key half height. */
+.arrows { flex: none; display: grid; width: calc(3 * var(--u) + 2 * var(--gap)); height: var(--u);
+  grid-template-columns: repeat(3, var(--u)); grid-template-rows: 1fr 1fr; column-gap: var(--gap); row-gap: calc(var(--gap) * 0.6); }
+.arrows .k { width: auto; height: auto; border-radius: calc(var(--u) * 0.09); }
+.aU { grid-area: 1 / 2; } .aL { grid-area: 2 / 1; } .aD { grid-area: 2 / 2; } .aR { grid-area: 2 / 3; }
+.tri { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 0.12); height: calc(var(--u) * 0.1); background: currentColor; translate: -50% -50%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.aD .tri { rotate: 180deg; } .aL .tri { rotate: -90deg; } .aR .tri { rotate: 90deg; }
+
+/* ---- The three shortcuts, named ---------------------------------------------------- */
+.modes { margin-top: 20px; display: flex; justify-content: center; gap: clamp(4px, 1.6vw, 22px); flex-wrap: wrap; }
+.modes button {
+  display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: 0; border-radius: 999px;
+  background: none; color: var(--faint); cursor: pointer; font-size: 13px; transition: color .3s ease;
+}
+.modes button:hover, .modes button[aria-pressed="true"] { color: var(--ink); }
+.modes kbd { font: 500 13px var(--sans); letter-spacing: 0.08em; color: inherit; }
+.modes kbd + kbd { margin-left: -1px; }
+.modes:not(:focus-within) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- The download: there if you look for it ----------------------------------------- */
+.ph { position: fixed; z-index: 2; top: 22px; left: 28px; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); transition: color .2s ease; }
+.ph:hover { color: var(--ink); }
+.ph .votes { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ph svg { width: 8px; height: 7px; fill: currentColor; }
+.dl { position: fixed; z-index: 2; top: 22px; right: 28px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); transition: color .2s ease; }
+.dl:hover { color: var(--ink); }
+.dl svg { width: 11px; height: 13px; margin-top: -2px; fill: currentColor; }
+
+@media (max-width: 600px) {
+  .modes { flex-direction: column; align-items: center; gap: 0; }
+  .ph { left: 18px; } .dl { right: 18px; }
+  /* Half a keyboard, big enough to press, cut off by the screen's right edge. */
+  .stage { align-self: flex-start; width: calc((100vw - 40px) * 2.05); }
+  .ph .pre { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line .text, .k { transition: none; }
+  .caret { animation: none; }
+}
