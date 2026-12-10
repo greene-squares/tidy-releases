@@ -3,12 +3,11 @@
  * A text field over a keyboard. The drawn keyboard mirrors the visitor's own:
  * any key they press goes down here too, its legend lit red from beneath.
  * The field is a real one: click in, type, ⌘A selects. Tidy works on
- * selected text, so ⌃⌥⌘T (or ⌃⌥⌘S) fixes what's selected while the app's own
- * pill says "Tidying" (or "De-slopping"); with nothing selected it says
- * "Select some text first", as the app does. Holding fn (click and hold the
- * drawn key) shows "Listening", its squiggle moving to the voice; let go and
- * the tidied words land in the field. Left alone, the page plays the three
- * shortcuts in turn.
+ * selected text, so ⌃⌥⌘T fixes what's selected while the app's own pill says
+ * "Tidying"; with nothing selected it says "Select some text first", as the
+ * app does. Holding fn (click and hold the drawn key) shows "Listening", its
+ * squiggle moving to the voice; let go and the tidied words land in the field.
+ * Left alone, the page plays the two in turn.
  *
  * Under the keyboard run Tidy's waves, the rows from the app's background. A
  * press lights them from below: they swell and flow out past the keyboard's
@@ -35,18 +34,12 @@
       title: 'Tidying',
     },
     speak: { after: 'I think we should move the launch to Thursday.' },
-    slop: {
-      before: [["Just circling back to touch base! At the end of the day, the Q3 numbers are due Friday."]],
-      after: 'The Q3 numbers are due Friday.',
-      keys: ['ControlLeft', 'AltLeft', 'MetaLeft', 'KeyS'],
-      title: 'De-slopping',
-    },
   };
 
   // ---- A stand-in for the app ------------------------------------------------------
   // The real Tidy runs Apple Intelligence on the Mac. The page can't, so text
   // a visitor types gets a small stand-in: common typos, capitals, spacing and
-  // the closing stop; for slop, the stock phrases go first.
+  // the closing stop.
   const TYPOS = Object.fromEntries(`realy really|apreciated appreciated|chek check|befor before|teh the|adn and|recieve receive|
     recieved received|definately definitely|seperate separate|occured occurred|untill until|wich which|thier their|alot a lot|
     dont don't|cant can't|wont won't|didnt didn't|doesnt doesn't|isnt isn't|arent aren't|wasnt wasn't|thats that's|whats what's|
@@ -72,24 +65,11 @@
     if (/[A-Za-z0-9)]$/.test(out)) out += ASKS.test(out.split(/(?<=[.!?])\s+/).pop()) ? '?' : '.';
     return out;
   }
-  const SLOP = [
-    /\b(just )?circling back( to touch base)?[!.,]*\s*/gi, /\b(just )?(wanted to )?touch(ing)? base[!.,]*\s*/gi,
-    /\bat the end of the day,?\s*/gi, /\bi hope (this|my) (email|message|note) finds you well[!.,]*\s*/gi,
-    /\bi (just )?wanted to (reach out|follow up)[!.,]*\s*/gi, /\b(it'?s )?(worth noting|important to note) that\s*/gi,
-    /\bin today'?s fast-paced world,?\s*/gi, /\bplease (don'?t|do not) hesitate to reach out[^.!?]*[.!?]?\s*/gi,
-    /\b(great question|absolutely|certainly)[!.,]\s*/gi, /\blet'?s dive in[!.]*\s*/gi, /\bneedless to say,?\s*/gi,
-  ];
-  function deslopText(s) {
-    let out = s;
-    for (const re of SLOP) out = out.replace(re, '');
-    out = out.replace(/\bdelve into\b/gi, 'look at').replace(/\b(leverage|utilize)\b/gi, 'use');
-    return tidyText(out || s);
-  }
   const plain = (pieces) => pieces.map(([t]) => t).join('');
   function result(name, source) {
     const d = DEMOS[name];
     if (source.trim() === plain(d.before).trim()) return d.after;
-    return name === 'slop' ? deslopText(source) : tidyText(source);
+    return tidyText(source);
   }
 
   // ---- The field ---------------------------------------------------------------------
@@ -252,9 +232,9 @@
   }
 
   async function loop() {
-    const order = ['fix', 'speak', 'slop'];
+    const order = ['fix', 'speak'];
     for (let i = 0; autoplay; i++) {
-      const name = order[i % 3];
+      const name = order[i % order.length];
       await (name === 'speak' ? speak() : fix(name));
       await sleep(3200);
     }
@@ -268,7 +248,7 @@
     m === 'speak' ? speak() : fix(m, { byUser: true });
   }));
 
-  const FIXERS = { KeyT: 'fix', KeyS: 'slop', ControlLeft: 'fix', AltLeft: 'fix', MetaLeft: 'fix' };
+  const FIXERS = { KeyT: 'fix', ControlLeft: 'fix', AltLeft: 'fix', MetaLeft: 'fix' };
   $$('.k').forEach((k) => {
     k.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -317,10 +297,10 @@
       select();
       return;
     }
-    if (e.ctrlKey && e.altKey && e.metaKey && (e.code === 'KeyT' || e.code === 'KeyS')) {
+    if (e.ctrlKey && e.altKey && e.metaKey && e.code === 'KeyT') {
       e.preventDefault();
       takeOver();
-      const name = e.code === 'KeyT' ? 'fix' : 'slop';
+      const name = 'fix';
       const s = getSelection();
       const picked = inField ? !s.isCollapsed && text.contains(s.anchorNode) : line.classList.contains('sel');
       if (!picked || !fieldText()) { ++ticket; hud.note('Select some text first'); return; }
