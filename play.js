@@ -1,28 +1,36 @@
-/* Play Tidy: the visitor plays the keyboard.
+/* Tidy for Mac, played by the visitor: the home page's Mac keyboard.
  *
- * The home page's keyboard, pill and waves, but nothing plays by itself. A
- * short game teaches what Tidy does, one step at a time:
- *   1. Select the messy line (⌘A), then tidy it (⌃⌥⌘T). The squiggled words
- *      straighten one at a time.
- *   2. Hold fn, or the space bar. A sample voice note comes in word by word,
- *      ums and likes included; let go and the fillers are struck out and fall
- *      away, and the note lands crisp.
+ * Nothing plays by itself. A short game teaches what Tidy does, one step at
+ * a time:
+ *   1. The messy line is there, already selected: tap fn to fix it (⌃⌥⌘T
+ *      works too). The squiggled words straighten one at a time.
+ *   2. The fixed line stays up to be read, then the field empties, ready:
+ *      hold fn (or the space bar) and say something. Where the browser can
+ *      hear on the device (ondevice.js), it's the visitor's own words: they
+ *      come in as they're heard, and land tidied. Elsewhere a sample note
+ *      comes in word by word, ums and likes included; let go and the fillers
+ *      are struck out and fall away, and the note lands crisp.
  *   3. Your turn: type anything and tidy it.
- * The keys to press next breathe red, and a tip sits where the app's pill
+ * fn works as in the app: a tap tidies, a hold dictates. The space bar stands
+ * in for a hold, where the browser doesn't see fn; a tap of it does nothing.
+ * The key to press next breathes red, and a tip sits where the app's pill
  * appears. On a touchscreen the drawn keys work: ⌃, ⌥ and ⌘ stay down once
  * tapped, so one finger can play a chord, and letters type into the field.
  *
- * The pill, the waves and the stand-in fixer are copied from keyboard.js. If
- * this page replaces the home page, fold the two together.
+ * The page shares the stage with the iPhone's keyboard, so this looks only
+ * inside its own box, .mac. The visitor's own keyboard plays this one unless
+ * they last touched the iPhone's (data-keys="off", set by home.js), and the
+ * first thing they do here tells the page (a 'tidy:takeover' event), which
+ * stops the iPhone's show.
  */
 (() => {
   'use strict';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer: coarse)').matches;
-  const red = () => getComputedStyle(document.documentElement).getPropertyValue('--red').trim() || '#e5372b';
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.querySelector('.mac');
+  const $ = (s) => root.querySelector(s);
+  const $$ = (s) => [...root.querySelectorAll(s)];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const key = (code) => $(`.k[data-code="${code}"]`);
   const line = $('.line'), text = $('.line .text'), caret = $('.line .caret'), tip = $('.tip');
@@ -140,14 +148,9 @@
   const k = (s) => `<kbd>${s}</kbd>`;
   const CHORD = k('&#8963;') + k('&#8997;') + k('&#8984;');
   const STEPS = [
-    { hints: ['MetaLeft', 'KeyA'],
-      tip: touch ? `Select the line: tap ${k('&#8984;')}, then ${k('A')}` : `Select the line: ${k('&#8984;')}${k('A')}` },
-    { hints: ['ControlLeft', 'AltLeft', 'MetaLeft', 'KeyT'],
-      tip: touch ? `Now tidy it: tap ${CHORD}, then ${k('T')}` : `Now tidy it: ${CHORD}${k('T')}` },
-    { hints: touch ? ['Fn'] : ['Fn', 'Space'],
-      tip: touch ? `Hold ${k('fn')} to dictate. A sample note plays while you hold it.`
-        : `Hold ${k('fn')} or the space bar to dictate. A sample note plays while you hold it.` },
-    { hints: [],
+    { hints: ['Fn'], tip: `Tap ${k('fn')} to fix` },
+    { hints: ['Fn'], tip: `Hold ${k('fn')} to dictate`, clear: true },
+    { hints: [], clear: true, focus: true,
       tip: (touch ? 'Your turn: tap out something messy, then tidy it.' : `Your turn: type something messy, then ${k('&#8984;')}${k('A')} and ${CHORD}${k('T')}.`)
         + ' <button type="button" class="again">Start over</button>' },
   ];
@@ -159,30 +162,44 @@
     s.hints.forEach((c) => key(c)?.classList.add('hint'));
     tip.innerHTML = s.tip;
     tip.querySelector('.again')?.addEventListener('click', restart);
-    if (n === 3 && !keep) {
+    // An empty field, ready: for the note, or for the visitor's own words.
+    if (s.clear && !keep) {
       ++ticket;
       set([]);
-      if (!touch) { text.focus(); caretToEnd(); }
+      if (s.focus && !touch) { text.focus(); caretToEnd(); }
     }
+  }
+  // The messy line, already selected, ready for fn.
+  function begin() {
+    set(SAMPLE);
+    line.classList.add('sel');
+    go(0);
   }
   function restart() {
     ++ticket;
     hud.hide();
     text.blur();
-    set(SAMPLE);
-    go(0);
+    begin();
   }
-  const selected = () => { if (step === 0) go(1); };
-  const fixed = () => { if (step <= 1) go(2); };
-  // The tidied note stays up a moment to be read before the field clears.
-  const spoke = async () => {
-    if (step !== 2) return;
+  // The fixed line, and then the tidied note, stay up a moment to be read
+  // before the field clears for the next step. If the visitor has moved on
+  // meanwhile, what they did stays.
+  const next = async (from) => {
+    if (step > from) return;
     const my = ticket;
     await sleep(2200);
-    if (step === 2) go(3, { keep: my !== ticket });
+    if (step <= from) go(from + 1, { keep: my !== ticket });
   };
+  const fixed = () => { if (step === 0) next(0); };
+  const spoke = () => { if (step === 1) next(1); };
 
   let ticket = 0;
+  let mine = false;
+  const takeOver = () => {
+    if (!mine) root.dispatchEvent(new CustomEvent('tidy:takeover', { bubbles: true }));
+    mine = true;
+  };
+  const keysHere = () => root.dataset.keys !== 'off';
 
   // ⌘A: everything in the field, whether you're in it or not.
   function selectAll() {
@@ -197,13 +214,17 @@
       hud.hide();
       line.classList.add('sel');
     }
-    selected();
   }
 
-  // ⌃⌥⌘T: the pill says "Tidying", the squiggled words straighten one at a
-  // time, and the tidied line lands.
+  // A tap of fn, or ⌃⌥⌘T: the pill says "Tidying", the squiggled words
+  // straighten one at a time, and the tidied line lands.
+  let tidying = 0;
   async function tidy() {
     if (!picked() || !fieldText()) { ++ticket; hud.note('Select some text first'); return; }
+    tidying++;
+    try { await straighten(); } finally { tidying--; }
+  }
+  async function straighten() {
     const my = ++ticket;
     const source = fieldText();
     const out = source === plainSample ? SAMPLE_FIXED : tidyText(source);
@@ -230,21 +251,83 @@
   }
   const plainSample = SAMPLE.map(([t]) => t).join('').replace(/\s+/g, ' ').trim();
 
-  // Hold to talk: the words come in as they're "said", grey; let go and the
-  // fillers are struck out, then the note lands tidied.
-  let listening = null;
-  async function listen() {
+  // fn, as in the app: up within 250 ms, with no other key, it's a tap, and
+  // tidies what's selected (one tidy at a time: a tap while one runs does
+  // nothing). Held longer, it's a voice note, and "Listening" goes up then, so
+  // a tap never flashes it. The space bar only holds: its tap does nothing.
+  // Hold to talk. Where the browser can hear on the device (ondevice.js), it's
+  // the visitor's own voice: the microphone starts once the hold passes 250 ms,
+  // as in the app, so no tap ever opens it (or asks for it), "Listening" goes
+  // up once it's really live, their words come in grey as they're heard, and
+  // when they let go the pill says "Tidying" and the note lands tidied.
+  // Elsewhere, or if the microphone can't start, a sample note plays: its
+  // words come in as they're "said", grey; let go and the fillers are struck
+  // out, then the note lands tidied.
+  const TAP = 250;
+  let listening = null, canListen = false;
+  window.tidyLocal?.canListen().then((v) => { canListen = v; });
+  async function listen({ space = false } = {}) {
     if (listening) return;
-    const my = ++ticket, run = { stop: false };
-    listening = run;
-    hud.hide();
+    window.tidyLocal?.prepare();
     const fn = key('Fn');
     fn.classList.add('down');
+    let up, heldBy = 0;
+    const run = { stop: false, chord: false };
+    const letGo = new Promise((r) => { up = r; });
+    run.release = () => { run.stop = true; up(); };
+    listening = run;
+    const t0 = performance.now();
+    const until = (ms) => Promise.race([letGo, sleep(ms - (performance.now() - t0))]);
+    let mic = null;
+    await until(TAP);
+    if (canListen && !run.stop && !run.chord) {
+      mic = tidyLocal.listen({
+        onLevel: (v) => { if (heldBy && heldBy === ticket) hud.voice(v); },
+        onWords: (t) => { if (heldBy && heldBy === ticket && !run.stop && t) set([[t, 'heard']]); },
+      });
+    }
+    if (run.stop || run.chord) {
+      mic?.cancel();
+      listening = null;
+      fn.classList.remove('down');
+      if (!run.chord && !space && !tidying) tidy();
+      return;
+    }
+    const my = heldBy = ++ticket;
+    hud.hide();
     set([]);
+    if (mic) {
+      const live = await Promise.race([mic.started, letGo.then(() => false)]);
+      if (live || run.stop) return heard(my, run, mic, letGo, fn);
+      // The microphone can't start (refused, or none): the sample note instead.
+      mic.cancel();
+    }
+    await sample(my, run, fn);
+  }
+
+  // The visitor's own words, heard on their device.
+  async function heard(my, run, mic, letGo, fn) {
+    if (my === ticket && !run.stop) hud.show('Listening', { voice: true });
+    await Promise.race([letGo, mic.done]);
+    fn.classList.remove('down');
+    listening = null;
+    if (my !== ticket) return mic.cancel();
+    const said = await mic.stop();
+    if (my !== ticket) return;
+    if (!said) return hud.hide();
+    set([[said, 'heard']]);
+    hud.show('Tidying');
+    const out = (await tidyLocal.tidy(said, 'dictation')) ?? tidyText(tidyLocal.removeFillers(said));
+    if (my !== ticket) return;
+    hud.hide();
+    await swap([[out]]);
+    if (my === ticket) spoke();
+  }
+
+  // The sample note.
+  async function sample(my, run, fn) {
     const heard = [];
     const show = (struck) => set(heard.flatMap(([w, filler], i) => [...(i ? [[' ']] : []), [w, filler && struck ? 'filler' : 'heard']]));
-    // "Listening" goes up once the microphone is live, a moment after fn.
-    await sleep(210);
     if (my === ticket && !run.stop) hud.show('Listening', { voice: true });
     // A brisk talker: the whole note takes about four seconds to say. Once
     // it's said, the pill keeps listening until fn comes up.
@@ -252,7 +335,7 @@
     while (my === ticket && !run.stop) {
       const now = performance.now();
       if (now >= beat) {
-        if (Math.random() > 0.18 && heard.length < NOTE.length) { hud.voice(0.4 + Math.random() * 0.6); voice = 1; }
+        if (Math.random() > 0.18 && heard.length < NOTE.length) hud.voice(0.4 + Math.random() * 0.6);
         beat = now + 120 + Math.random() * 90;
       }
       if (heard.length < NOTE.length && now >= next) {
@@ -274,7 +357,9 @@
     await swap([[words ? tidyText(words) : '']]);
     if (my === ticket) spoke();
   }
-  const stopListening = () => { if (listening) listening.stop = true; };
+  const stopListening = () => listening?.release();
+  // Another key while fn is down: fn was a modifier, so that's no tap.
+  const fnChord = () => { if (listening) listening.chord = true; };
 
   // ---- The drawn keys ------------------------------------------------------------
   // ⌃, ⌥ and ⌘ stay down once tapped; the next key plays the chord, and lets
@@ -304,7 +389,19 @@
     const code = el.dataset.code;
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (code === 'Fn') { try { el.setPointerCapture(e.pointerId); } catch {} listen(); return; }
+      takeOver();
+      if (code === 'Fn') {
+        try { el.setPointerCapture(e.pointerId); } catch {}
+        listen();
+        // ⌃, ⌥ or ⌘ already down make it a chord, played and let up.
+        if (latched.size) {
+          latched.forEach((c) => key(c).classList.remove('down'));
+          latched.clear();
+          fnChord();
+        }
+        return;
+      }
+      fnChord();
       if (MODS[code]) {
         if (latched.delete(code)) el.classList.remove('down');
         else { latched.add(code); el.classList.add('down'); }
@@ -330,18 +427,23 @@
   // The field.
   text.addEventListener('focus', () => { line.classList.remove('sel'); if (!listening) hud.hide(); });
   text.addEventListener('blur', () => text.append(caret));
-  line.addEventListener('pointerdown', (e) => { if (e.target === line) { e.preventDefault(); text.focus(); caretToEnd(); } });
-  // Selecting the line with the mouse counts as selecting it.
-  document.addEventListener('selectionchange', () => {
-    const s = getSelection();
-    if (focused() && !s.isCollapsed && text.contains(s.anchorNode)) selected();
-  });
+  line.addEventListener('pointerdown', (e) => { takeOver(); if (e.target === line) { e.preventDefault(); text.focus(); caretToEnd(); } });
 
   // ---- The visitor's own keyboard -------------------------------------------------
   const holdKey = (e) => e.key === 'Fn' || (e.code === 'Space' && !focused() && !e.metaKey && !e.ctrlKey && !e.altKey);
   addEventListener('keydown', (e) => {
+    if (!keysHere()) return;
+    if (e.target.closest?.('a, button') && (e.key === 'Enter' || e.key === ' ')) return;
+    takeOver();
     key(e.code)?.classList.add('down');
-    if (holdKey(e)) { e.preventDefault(); if (!e.repeat) listen(); return; }
+    if (holdKey(e)) {
+      e.preventDefault();
+      if (e.repeat) return;
+      listen({ space: e.code === 'Space' });
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) fnChord();
+      return;
+    }
+    fnChord();
     if (e.metaKey && !e.ctrlKey && !e.altKey && e.code === 'KeyA') { e.preventDefault(); selectAll(); return; }
     if (e.ctrlKey && e.altKey && e.metaKey && e.code === 'KeyT') { e.preventDefault(); tidy(); return; }
     // Typing anywhere types into the field.
@@ -363,134 +465,6 @@
   });
   addEventListener('blur', () => { stopListening(); clear(); });
 
-  // ---- Waves under the keyboard ----------------------------------------------------------
-  const kbEl = $('.kb'), under = $('.under'), uctx = under.getContext('2d');
-  const ROWS = 13, LAMBDA = 26, S = 6, SPEED = 520;
-  let M = 0, W = 0, H = 0, CX = 0, udpr = 1, deck = null, R = 18, caps = new Map();
-  // How far the light reaches scales with the keyboard, so a phone's stays close.
-  let reach = 1;
-  const maskEl = document.createElement('canvas'), mctx = maskEl.getContext('2d');
-  let mw = 0, mh = 0, mimg = null, lightAt = null;
-  let voice = 0;
-
-  function size() {
-    const b = kbEl.getBoundingClientRect();
-    M = Math.round(Math.max(90, Math.min(190, b.width * 0.22)));
-    reach = Math.max(0.5, Math.min(1, b.width / 700));
-    udpr = Math.min(devicePixelRatio || 1, 2);
-    W = b.width + 2 * M; H = b.height + 2 * M; CX = W / 2;
-    Object.assign(under.style, { left: `${-M}px`, top: `${-M}px`, width: `${W}px`, height: `${H}px` });
-    under.width = Math.round(W * udpr); under.height = Math.round(H * udpr);
-    deck = { x0: M, y0: M, x1: M + b.width, y1: M + b.height };
-    R = parseFloat(getComputedStyle(kbEl).borderTopLeftRadius) || 18;
-    caps = new Map($$('.k').map((k) => {
-      const r = k.getBoundingClientRect();
-      return [k, { x: r.left - b.left + M + r.width / 2, y: r.top - b.top + M + r.height / 2 }];
-    }));
-    mw = Math.ceil(W / S) + 1; mh = Math.ceil(H / S) + 1;
-    maskEl.width = mw; maskEl.height = mh;
-    mimg = mctx.createImageData(mw, mh);
-    lightAt = new Float32Array(mw * mh);
-  }
-  size();
-  addEventListener('resize', size);
-
-  // How far a point lies outside the keyboard (0 underneath it).
-  const outside = (x, y) => Math.hypot(Math.max(deck.x0 - x, 0, x - deck.x1), Math.max(deck.y0 - y, 0, y - deck.y1));
-  const phase = (x, now) => (2 * Math.PI * Math.hypot(x - CX, 20)) / LAMBDA - (reduce ? 0 : (now / 1000) * 7);
-
-  const pulses = [];
-  let running = false;
-  function pulse(k) {
-    const c = caps.get(k);
-    if (!c) return;
-    const p = { cx: c.x, cy: c.y, t0: performance.now(), held: true, up: 0 };
-    pulses.push(p);
-    k._pulse = p;
-    if (!running) { running = true; requestAnimationFrame(draw); }
-  }
-  function unpulse(k) {
-    const p = k._pulse;
-    if (p?.held) Object.assign(p, { held: false, up: performance.now() });
-    k._pulse = null;
-  }
-  new MutationObserver((records) => {
-    for (const r of records) {
-      const k = r.target, now = k.classList.contains('down'), was = /\bdown\b/.test(r.oldValue || '');
-      if (now && !was) pulse(k);
-      else if (!now && was) unpulse(k);
-    }
-  }).observe(kbEl, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
-
-  // The light under a held key: wide and soft, so it reaches past the edge.
-  function glow(p, x, y, now) {
-    const fade = p.held ? 1 : Math.max(0, 1 - (now - p.up) / 700);
-    if (!fade) return 0;
-    const d = Math.hypot(x - p.cx, y - p.cy) / (105 * reach);
-    return fade * Math.min(1, (now - p.t0) / 180) * Math.exp(-d * d);
-  }
-  // The ripple: a ring running out from under the key.
-  function ripple(p, x, y, now) {
-    if (reduce) return 0;
-    const t = (now - p.t0) / 1000, band = (Math.hypot(x - p.cx, y - p.cy) - t * SPEED) / 50;
-    return Math.exp(-band * band) * Math.exp(-t * 1.8) * 0.5;
-  }
-  // Light at a point, read smoothly from the grid.
-  function lightNear(x, y) {
-    const gx = Math.min(mw - 1.001, Math.max(0, x / S)), gy = Math.min(mh - 1.001, Math.max(0, y / S));
-    const i = Math.floor(gx), j = Math.floor(gy), fx = gx - i, fy = gy - j, o = j * mw + i;
-    return (lightAt[o] * (1 - fx) + lightAt[o + 1] * fx) * (1 - fy) + (lightAt[o + mw] * (1 - fx) + lightAt[o + mw + 1] * fx) * fy;
-  }
-  function draw(now) {
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i], t = (now - p.t0) / 1000;
-      if (!p.held && now - p.up > 700 && (reduce || t * SPEED - 150 > Math.hypot(W, H))) pulses.splice(i, 1);
-    }
-    voice *= 0.94;
-    uctx.setTransform(udpr, 0, 0, udpr, 0, 0);
-    uctx.clearRect(0, 0, W, H);
-
-    // 1. The light, on a coarse grid: its strength, and how much shows.
-    const d = mimg.data;
-    let any = false;
-    for (let j = 0; j < mh; j++) {
-      for (let i = 0; i < mw; i++) {
-        const x = i * S, y = j * S;
-        let a = 0;
-        for (const p of pulses) a = Math.max(a, glow(p, x, y, now), ripple(p, x, y, now));
-        lightAt[j * mw + i] = a;
-        const v = a * Math.exp(-outside(x, y) / (34 * reach));
-        d[(j * mw + i) * 4 + 3] = Math.min(255, v * 140);
-        if (v > 0.02) any = true;
-      }
-    }
-    if (any) {
-      mctx.putImageData(mimg, 0, 0);
-      // 2. The rows, whole, swelling where the light is.
-      uctx.strokeStyle = red();
-      uctx.lineWidth = 1.1;
-      uctx.lineCap = 'round';
-      uctx.lineJoin = 'round';
-      const swell = 2.5 + 2 * voice;
-      for (let row = ROWS / 2; row < H; row += ROWS) {
-        uctx.beginPath();
-        for (let x = 0; x <= W; x += 3) {
-          const y = row + (2.4 + lightNear(x, row) * swell) * Math.sin(phase(x, now));
-          x === 0 ? uctx.moveTo(x, y) : uctx.lineTo(x, y);
-        }
-        uctx.stroke();
-      }
-      // 3. The mask: keep the rows only where the light shows.
-      uctx.globalCompositeOperation = 'destination-in';
-      uctx.imageSmoothingEnabled = true;
-      uctx.drawImage(maskEl, 0, 0, mw, mh, -S / 2, -S / 2, mw * S, mh * S);
-      uctx.globalCompositeOperation = 'source-over';
-    }
-    if (pulses.length) requestAnimationFrame(draw);
-    else { uctx.clearRect(0, 0, W, H); running = false; }
-  }
-
   // ---- Start ----------------------------------------------------------------------
-  set(SAMPLE);
-  go(0);
+  begin();
 })();
