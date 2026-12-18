@@ -3,13 +3,13 @@
     <channel>
         <title>Tidy</title>
         <item>
-            <title>0.7.0</title>
-            <pubDate>Thu, 17 Dec 2026 07:15:21 +0000</pubDate>
-            <sparkle:version>18</sparkle:version>
-            <sparkle:shortVersionString>0.7.0</sparkle:shortVersionString>
+            <title>2.0</title>
+            <pubDate>Fri, 18 Dec 2026 13:55:22 +0000</pubDate>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/greene-squares/tidy-releases/releases/download/v0.7.0/Tidy-0.7.0.dmg" length="2393833" type="application/octet-stream" sparkle:edSignature="4sT8cLVZugqDO/HDexVwb0yAYj987hAnH/wpITuOuH/4vyZoCMTwUAU4DLuaMe3GWnzEYxoiiHRNEm+4TdmvCA=="/>
+            <enclosure url="https://github.com/greene-squares/tidy-releases/releases/download/v2.0/Tidy-2.0.dmg" length="4147120" type="application/octet-stream" sparkle:edSignature="BRFB99sdsBhl6cfIrsfUvn6Yg9kcrtgH8zYgVuc+iugW2tLyOnLhWg3NLwnN2jFmfd2KX47jgjTA4zy7SJB/Aw=="/>
         </item>
     </channel>
 </rss>

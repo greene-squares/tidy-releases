@@ -2,8 +2,8 @@
  *
  * Nothing plays by itself. A short game teaches what Tidy does, one step at
  * a time:
- *   1. The messy line is there, already selected: tap fn to fix it (⌃⌥⌘T
- *      works too). The squiggled words straighten one at a time.
+ *   1. The messy line is there, already selected: tap fn to fix it. The
+ *      squiggled words straighten one at a time.
  *   2. The fixed line stays up to be read, then the field empties, ready:
  *      hold fn (or the space bar) and say something. Where the browser can
  *      hear on the device (ondevice.js), it's the visitor's own words: they
@@ -13,6 +13,7 @@
  *   3. Your turn: type anything and tidy it.
  * fn works as in the app: a tap tidies, a hold dictates. The space bar stands
  * in for a hold, where the browser doesn't see fn; a tap of it does nothing.
+ * ⌃⌥⌘T tidies too, as in the app, but nothing here says so: fn is Tidy's key.
  * The key to press next breathes red, and a tip sits where the app's pill
  * appears. On a touchscreen the drawn keys work: ⌃, ⌥ and ⌘ stay down once
  * tapped, so one finger can play a chord, and letters type into the field.
@@ -110,35 +111,61 @@
   };
 
   // ---- The pill --------------------------------------------------------------------
+  // As the app draws it (HUD.swift), in points. Under the words runs a line:
+  // a squiggle moving left while Tidy works, and while it listens, the voice,
+  // each sound entering at the right and travelling left (voice.js). The line
+  // runs PAST the words at each end, out of sight. In every state the pill is
+  // as tall, and it only changes width, from its middle.
   const hud = (() => {
-    const box = $('.hud'), title = $('.hud .title'), svg = $('.hud svg'), path = $('.hud path');
-    let on = false, level = 0, target = 0, listening = false, raf = 0, w = 0, timer = 0;
-    function frame(now) {
-      level = target > level ? target : level * 0.92 + target * 0.08;
-      target *= 0.9;
-      const amp = listening ? 0.5 + 3.5 * level : 2.4;
+    const box = $('.hud'), pill = $('.hud .pill'), title = $('.hud .title'), svg = $('.hud svg'), path = $('.hud path');
+    const PAST = 12, MIDDLE = 5;
+    const voice = tidyVoice({ length: 84, entry: 20, speed: 75, wavelength: 13, waits: true, still: reduce });
+    let on = false, listening = false, raf = 0, last = 0, heard = 0, w = 0, timer = 0;
+    // How far above flat the line is, x points from its left end.
+    function squiggle(now) {
       const shift = reduce ? 0 : (now / 300) * 16;
+      return (x) => -2.4 * Math.sin(((x + shift) / 16) * 2 * Math.PI);
+    }
+    function spoken(now) {
+      // A microphone that has gone away leaves the line flat, not stuck.
+      if (now - heard > 200) voice.hush();
+      voice.advance(last ? Math.min(0.1, (now - last) / 1000) : 1 / 60);
+      last = now;
+      const swells = reduce ? [] : voice.swells();
+      return (x) => 4 * (reduce ? voice.calm : swells[w - x] ?? 0) * voice.ripple(w - x);
+    }
+    function frame(now) {
+      const rise = (listening ? spoken : squiggle)(now);
       let d = '';
-      for (let x = 0; x <= w; x += 1) d += (x ? 'L' : 'M') + x + ' ' + (5 + amp * Math.sin(((x + shift) / 16) * 2 * Math.PI)).toFixed(2);
+      for (let x = 0; x <= w; x++) d += (x ? 'L' : 'M') + x + ' ' + (MIDDLE - rise(x)).toFixed(2);
       path.setAttribute('d', d);
       raf = on ? requestAnimationFrame(frame) : 0;
     }
     const api = {
-      show(t, { voice = false, note = false } = {}) {
+      show(t, { listen = false, note = false } = {}) {
         clearTimeout(timer);
         title.textContent = t;
-        listening = voice;
-        level = target = 0;
+        if (listen) { voice.settle(); last = 0; }
+        listening = listen;
         box.classList.toggle('note', note);
+        // An even number of points wide, so that centred it never sits half
+        // a pixel off.
+        title.style.width = '';
+        const wide = Math.ceil(parseFloat(getComputedStyle(title).width) / 2) * 2;
+        title.style.width = `${wide}px`;
+        pill.style.width = `${wide + 32}px`;
+        // Coming up, it's already as wide as these words: only one that's up
+        // is seen to change width.
+        if (!box.classList.contains('on')) void pill.offsetWidth;
         box.classList.add('on');
-        w = Math.ceil(title.getBoundingClientRect().width + 24);
-        svg.setAttribute('viewBox', `0 0 ${w} 10`);
-        svg.style.width = `${w}px`;
+        w = wide + 2 * PAST;
+        svg.setAttribute('viewBox', `${PAST} 0 ${wide} 10`);
+        svg.style.width = `${wide}px`;
         on = true;
         if (!raf && !note) raf = requestAnimationFrame(frame);
       },
       note(t) { api.show(t, { note: true }); timer = setTimeout(api.hide, 2200); },
-      voice(v) { target = Math.max(target, v); },
+      hear(db, seconds) { heard = performance.now(); voice.hear(db, seconds); },
       hide() { clearTimeout(timer); on = false; box.classList.remove('on'); },
     };
     return api;
@@ -146,12 +173,11 @@
 
   // ---- The game ------------------------------------------------------------------
   const k = (s) => `<kbd>${s}</kbd>`;
-  const CHORD = k('&#8963;') + k('&#8997;') + k('&#8984;');
   const STEPS = [
     { hints: ['Fn'], tip: `Tap ${k('fn')} to fix` },
     { hints: ['Fn'], tip: `Hold ${k('fn')} to dictate`, clear: true },
     { hints: [], clear: true, focus: true,
-      tip: (touch ? 'Your turn: tap out something messy, then tidy it.' : `Your turn: type something messy, then ${k('&#8984;')}${k('A')} and ${CHORD}${k('T')}.`)
+      tip: (touch ? 'Your turn: tap out something messy, then tidy it.' : `Your turn: type something messy, then ${k('&#8984;')}${k('A')} and tap ${k('fn')}.`)
         + ' <button type="button" class="again">Start over</button>' },
   ];
   let step = 0;
@@ -282,7 +308,7 @@
     await until(TAP);
     if (canListen && !run.stop && !run.chord) {
       mic = tidyLocal.listen({
-        onLevel: (v) => { if (heldBy && heldBy === ticket) hud.voice(v); },
+        onLevel: (v, db, seconds) => { if (heldBy && heldBy === ticket) hud.hear(db, seconds); },
         onWords: (t) => { if (heldBy && heldBy === ticket && !run.stop && t) set([[t, 'heard']]); },
       });
     }
@@ -307,7 +333,7 @@
 
   // The visitor's own words, heard on their device.
   async function heard(my, run, mic, letGo, fn) {
-    if (my === ticket && !run.stop) hud.show('Listening', { voice: true });
+    if (my === ticket && !run.stop) hud.show('Listening', { listen: true });
     await Promise.race([letGo, mic.done]);
     fn.classList.remove('down');
     listening = null;
@@ -328,22 +354,24 @@
   async function sample(my, run, fn) {
     const heard = [];
     const show = (struck) => set(heard.flatMap(([w, filler], i) => [...(i ? [[' ']] : []), [w, filler && struck ? 'filler' : 'heard']]));
-    if (my === ticket && !run.stop) hud.show('Listening', { voice: true });
+    if (my === ticket && !run.stop) hud.show('Listening', { listen: true });
     // A brisk talker: the whole note takes about four seconds to say. Once
     // it's said, the pill keeps listening until fn comes up.
-    let next = performance.now() + 380, beat = 0;
+    // Each word is one sound, about 10 dB louder than the gap after it, in a
+    // quiet room.
+    let next = performance.now() + 380, then = next - 380, loud = -54, until = 0;
     while (my === ticket && !run.stop) {
       const now = performance.now();
-      if (now >= beat) {
-        if (Math.random() > 0.18 && heard.length < NOTE.length) hud.voice(0.4 + Math.random() * 0.6);
-        beat = now + 120 + Math.random() * 90;
-      }
       if (heard.length < NOTE.length && now >= next) {
         heard.push(NOTE[heard.length]);
         show(false);
         next = now + 150 + Math.random() * 90;
+        loud = -20 - Math.random() * 9;
+        until = now + 90 + Math.random() * 60;
       }
-      await sleep(40);
+      hud.hear(now < until ? loud : heard.length && now < next ? loud - 10 : -54, (now - then) / 1000);
+      then = now;
+      await sleep(20);
     }
     fn.classList.remove('down');
     listening = null;

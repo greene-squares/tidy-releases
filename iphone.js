@@ -8,10 +8,10 @@
  * the Tidy key steps aside, the mic turns once in place and comes round as a
  * stop, and Tidy's red squiggle runs out of the key, lets go of it and
  * settles in the middle of the bar, faded at both ends. Each sound of the
- * voice starts in its middle and travels out to both ends; with nobody
- * speaking it lies flat. Press again and the key turns back as the line flattens and fades
- * where it is, and a short arc runs round the key's edge while the bar says
- * "Writing it up…"; then the words land and the Tidy key comes back.
+ * voice enters at its right and travels left (voice.js); with nobody speaking
+ * it lies flat. Press again and the key turns back as the line flattens and
+ * fades where it is, and a short arc runs round the key's edge while the bar
+ * says "Writing it up…"; then the words land and the Tidy key comes back.
  * The drawn letter keys type, and so does the visitor's own keyboard.
  *
  * Where the visitor's browser can do it on the device (ondevice.js), their own
@@ -192,114 +192,46 @@
   const bar = (s) => { state = s; kb.dataset.state = s; suggest(); };
 
   // The voice: Tidy's red squiggle, the one the Mac draws while you dictate,
-  // as the app draws it (TopBar.swift's VoiceWave), in points of the drawn
-  // keyboard. As listening starts it runs out of the mic key as the key turns,
-  // quick to start and long to settle; then it lets go of the key, its end
-  // drawing away into the middle, so it is never joined to the stop key, and
-  // it settles there, faded out at both ends. Each sound starts in its middle
-  // and runs out to the ends in about a second, so the line is the last
-  // second of the voice, and flat when nobody speaks. As listening stops it
+  // a little larger for the bar, in points of the drawn keyboard. As listening
+  // starts it runs out of the mic key as the key turns, quick to start and
+  // long to settle; then it lets go of the key, its end drawing away into the
+  // middle, so it is never joined to the stop key, and it settles there, faded
+  // out at both ends. Each sound enters at its right, on the mic's side, and
+  // travels left (voice.js), so the line is the last second or so of the
+  // voice, and flat when nobody speaks. As listening stops it
   // flattens and fades where it is. With reduced motion it shows in its
   // place, fades in and out (iphone.css), and nothing travels: the whole line
   // swells at once.
   const wave = (() => {
     const cv = $('.wave'), ctx = cv.getContext('2d');
     // Points and seconds, as in the app. The canvas reaches the key's edge;
-    // settled, the line stops CLEAR short of it.
-    const LAMBDA = 18, SPEED = 150, CLEAR = 29;
+    // settled, the line stops CLEAR short of it, and SOFT is how much of it
+    // each end's fade takes.
+    const CLEAR = 29, SOFT = 0.2;
     const WAIT = 0.1, RUN_OUT = 0.6, LET_GO_AT = 0.45, LET_GO = 0.55, FADE_OUT = 0.35;
-    let raf = 0, last = 0, travelled = 0, colour = '';
-    // How far the line swelled lately, newest first, with how far from the
-    // middle each has travelled.
-    let trail = [];
+    let raf = 0, last = 0, colour = '';
+    // The voice, on the line as it settles: made the first time it's drawn,
+    // since it's as long as the bar leaves it.
+    let voice = null;
     // When it began running out of the key (null once it has settled), and
     // when it began fading, with where it was then.
     let launched = null, leaving = null;
     const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
     const now = () => performance.now() / 1000;
     const scale = () => kb.getBoundingClientRect().width / 402 || 1;
-    // How far the line swells, 0 to 1, from how loud each moment is:
-    // up with every syllable, down in the gap after it. The app's own scale
-    // (VoiceSwell.swift): its top follows how loud the speaker is, its bottom
-    // stays above the sound of the room.
-    const swell = (() => {
-      // How loud this voice's syllables are, and the room, in decibels:
-      // guesses until they're heard, and kept from note to note.
-      let voice = -26, room = -52;
-      // The latest moment, and the loudest since the line was last drawn.
-      let latest = 0, peak = 0;
-      return {
-        level: 0,
-        hear(db, seconds) {
-          const heard = Math.min(0, Math.max(-70, db));
-          // The room is the quietest sound lately: gaps between words reach it.
-          room = Math.min(-40, heard < room ? Math.max(-56, heard) : room + 3 * seconds);
-          const floor = room + 8;
-          if (heard > voice) voice += (heard - voice) * Math.min(1, seconds / 0.03);
-          // Quiet speech brings the scale all the way down to it, and a pause
-          // only part of the way, ready for whatever comes next.
-          else voice = Math.max(Math.min(voice, heard > Math.max(floor, -42) ? -38 : -28), voice - 13 * seconds);
-          // A quiet voice gets most of the height, and a loud one all of it.
-          const top = -24 + (voice + 24) * 0.75 + 1, bottom = Math.max(floor, top - 18);
-          latest = Math.pow(Math.min(1, Math.max(0, (heard - bottom) / Math.max(8, top - bottom))), 1.4);
-          peak = Math.max(peak, latest);
-        },
-        // There within a frame or two of a sound, and most of the way down
-        // again in 80 ms.
-        advance(seconds) {
-          const target = peak;
-          peak = latest;
-          this.level += (target - this.level) * (1 - Math.exp(-seconds / (target > this.level ? 0.012 : 0.04)));
-        },
-        settle() { this.level = latest = peak = 0; },
-      };
-    })();
-    // Where the line's middle settles, even while it runs out of the key.
-    const middle = (W) => Math.max(0, W - CLEAR) / 2;
-    // What the line swelled to moves out, and its middle is the voice now.
-    function travel(step, W) {
-      travelled += step;
-      for (const s of trail) s.out += step;
-      trail.unshift({ out: 0, level: swell.level });
-      while (trail.length > 2 && trail[trail.length - 2].out > W - middle(W)) trail.pop();
-    }
-    // How far the line swells at each point out from its middle, as far as
-    // the mic key.
-    function spread(W) {
-      const reach = Math.floor(W - middle(W));
-      if (reduce || !trail.length) return Array(reach + 2).fill(swell.level);
-      const sharp = [];
-      let near = trail[0], next = 1;
-      for (let out = 0; out <= reach + 1; out++) {
-        while (next < trail.length && trail[next].out < out) near = trail[next++];
-        const far = trail[next];
-        // Beyond the first sound of the note, nothing yet.
-        sharp.push(!far ? 0 : near.level + (far.level - near.level) * (far.out > near.out ? (out - near.out) / (far.out - near.out) : 0));
-      }
-      // Each sound's edge is rounded off over half a ripple, or a sudden one
-      // would put a corner in the line. Less so near the middle, where that
-      // would hold the sound back.
-      return sharp.map((_, out) => {
-        const round = Math.min(4, out >> 1);
-        let sum = 0;
-        for (let i = out - round; i <= out + round; i++) sum += sharp[Math.min(Math.abs(i), sharp.length - 1)];
-        return sum / (2 * round + 1);
-      });
-    }
+    const width = () => cv.getBoundingClientRect().width / scale();
     // How far the line is from flat at x. It swells most in its middle and
-    // lies flat at its ends.
+    // lies flat at its ends. Out by the key, as it lets go, it's the voice now.
     function rise(x, s, swells, W) {
       const taper = Math.sqrt(Math.max(0, Math.sin((Math.PI * (x - s.from)) / (s.to - s.from))));
-      const out = Math.abs(x - middle(W)), whole = Math.floor(out);
-      const v = swells[whole] + (swells[whole + 1] - swells[whole]) * (out - whole);
-      // Rounded in the middle, where the two halves meet.
-      const ripple = Math.sqrt(out * out + 36) - travelled;
-      return (0.4 + 7.6 * v + s.lift) * taper * s.height * Math.sin((ripple / LAMBDA) * 2 * Math.PI);
+      const along = W - CLEAR - x, at = Math.min(swells.length - 1, Math.max(0, along)), whole = Math.floor(at);
+      const v = swells[whole] + ((swells[whole + 1] ?? swells[whole]) - swells[whole]) * (at - whole);
+      return (0.4 + 7.6 * v + s.lift) * taper * s.height * voice.ripple(along);
     }
     // Where the line is: its ends, how far in from each it fades, how much it
     // swells beyond the voice, and how much of it is left as it goes.
     function shape(t, W) {
-      const rest = Math.max(0, W - CLEAR), soft = rest * 0.2;
+      const rest = Math.max(0, W - CLEAR), soft = rest * SOFT;
       const s = { from: 0, to: rest, fadeFrom: soft, fadeTo: soft, lift: 0, height: 1, opacity: 1 };
       if (leaving && !reduce) {
         // Flattening and fading together, where it was.
@@ -336,14 +268,13 @@
       // iphone.css fades it out with reduced motion; once it has, it goes.
       if (leaving && t - leaving.t0 >= (reduce ? 0.25 : FADE_OUT)) return done();
       if (launched != null && t - launched >= Math.max(RUN_OUT, LET_GO_AT + LET_GO)) launched = null;
-      swell.advance(dt);
-      if (!reduce) travel(SPEED * dt, W);
+      voice.advance(dt);
       const s = shape(t, W);
       ctx.setTransform(dpr * p, 0, 0, dpr * p, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const length = Math.max(0, s.to - s.from);
       if (length > 0.5 && s.opacity > 0) {
-        const swells = spread(W);
+        const swells = reduce ? [voice.level] : voice.swells();
         ctx.beginPath();
         for (let x = s.from; ; x = Math.min(s.to, x + 1)) {
           const y = H / 2 + rise(x, s, swells, W);
@@ -378,9 +309,10 @@
       // way. Coming back while it was fading, it carries on from there.
       start() {
         if (!raf) {
-          travelled = last = 0;
-          trail = [];
-          swell.settle();
+          last = 0;
+          const rest = Math.max(1, Math.ceil(width() - CLEAR));
+          voice ??= tidyVoice({ length: rest, entry: Math.round(rest * SOFT), speed: 150, wavelength: 18, room: -52, clear: 8, fall: 0.04, still: reduce });
+          voice.settle();
           launched = reduce ? null : now() + WAIT;
         }
         leaving = null;
@@ -388,12 +320,12 @@
         if (!raf) raf = requestAnimationFrame(frame);
       },
       // A moment of the voice: how loud, in decibels, and how long it lasted.
-      hear: swell.hear,
+      hear(db, seconds) { voice?.hear(db, seconds); },
       // Flattens and fades where it is.
       stop() {
         if (!raf || leaving) return;
         const t = now();
-        leaving = { t0: t, shape: shape(t, cv.getBoundingClientRect().width / scale()) };
+        leaving = { t0: t, shape: shape(t, width()) };
       },
     };
   })();

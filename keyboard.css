@@ -64,16 +64,21 @@
    change just above it while it works. Above the keyboard, so the keyboard's
    fill doesn't cut its shadow off. */
 :where(.mac) .hud { position: relative; z-index: 2; height: 58px; margin-bottom: clamp(6px, 1.2vh, 12px); display: grid; place-items: center; }
+/* As in the app (HUD.swift): 46pt tall in every state, the words at the top
+   and the line at the bottom of the 28pt inside it, with room between them for
+   a loud voice. A result has no line, so its words sit in the middle. */
 :where(.mac) .pill {
-  display: grid; justify-items: center; padding: 9px 16px; border-radius: 13px;
-  background: #17171a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 30px -14px rgba(0, 0, 0, 0.38);
-  color: #f4f4f5; font: 500 13.5px/24px var(--sans);
-  opacity: 0; transform: scale(0.96) translateY(-4px); transform-origin: 50% 0; transition: opacity .22s ease-out, transform .22s ease-out;
+  box-sizing: border-box; position: relative; display: grid; justify-content: center; align-content: start; height: 46px; padding: 9px 16px; border-radius: 13px;
+  background: #17171a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.18);
+  color: #f4f4f5; font: 500 13.5px/17px var(--sans);
+  opacity: 0; transform: scale(0.96); transform-origin: 50% 100%; transition: opacity .22s ease-out, transform .22s ease-out;
 }
-:where(.mac) .hud.on .pill { opacity: 1; transform: none; }
-:where(.mac) .pill .title { height: 24px; white-space: nowrap; }
-:where(.mac) .hud.note .squig { visibility: hidden; height: 4px; }
-:where(.mac) .pill .squig { display: block; height: 10px; margin: -6px -12px -2px; overflow: visible;
+:where(.mac) .hud.on .pill { opacity: 1; transform: none; transition: opacity .22s ease-out, transform .22s ease-out, width .36s cubic-bezier(.25, 1, .4, 1); }
+:where(.mac) .pill .title { display: block; width: max-content; white-space: nowrap; text-align: center; }
+:where(.mac) .hud.note .title { line-height: 28px; }
+:where(.mac) .hud.note .squig { visibility: hidden; }
+/* Only as much of the line as is under the words shows, fading at each end. */
+:where(.mac) .pill .squig { position: absolute; left: 50%; bottom: 9px; height: 10px; translate: -50% 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 :where(.mac) .pill path { fill: none; stroke: #e04b3f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
