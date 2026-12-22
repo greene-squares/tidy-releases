@@ -9,9 +9,10 @@
    keyboard sits at the bottom, where the real one would.
 
    The keyboard is drawn in points of a 402pt-wide iPhone keyboard (--p), so it
-   scales as one piece. Its geometry is measured from the iOS Simulator.
-   Tidy's keys sit --gap from the keyboard's top edge, its sides and its
-   first row.
+   scales as one piece. Its geometry is measured from the iOS Simulator. It
+   is as tall as Apple's keyboard, as Tidy's is: Tidy's keys sit in Apple's
+   bar, under the 16pt iOS keeps at the top, in line with the first and last
+   letters, as far above the first row as the letters are apart.
 
    Every rule for the keyboard is scoped to its box, .phone, so the home page
    can show it beside the Mac's. :where() adds no specificity. */
@@ -50,20 +51,21 @@
 /* ---- The keyboard ---------------------------------------------------------- */
 :where(.phone) .stage { position: relative; }
 :where(.phone) .kb {
-  /* --gap: how far Tidy's keys sit from the keyboard's top edge, its sides
-     and the first row, in points, as TopBar.gap in the app. The one number
-     to change: the keyboard grows with it, and the letter keys keep their
-     size. */
-  --gap: 16;
-  --top: var(--gap);
-  --side: 42;                                           /* Tidy's keys */
-  --row1: calc(var(--top) + var(--side) + var(--gap));  /* the first row of letters */
-  --mic-x: calc(402 - var(--gap) - var(--side));
+  /* In points, as the app's TopBar and KeyboardView: Apple's bar is 51pt
+     from the keyboard's top to the first row, and iOS keeps its top 16.
+     Tidy's keys are 28pt, from the first letter's left edge (--left) to
+     the last letter's right edge (--right), 7pt above the first row. */
+  --top: 16;
+  --side: 28;                                           /* Tidy's keys */
+  --row1: 51;                                           /* the first row of letters */
+  --left: 3.5;
+  --right: 398.5;
+  --mic-x: calc(var(--right) - var(--side));
   --p: calc(100cqw / 402);
   container-type: inline-size; position: relative; z-index: 1; width: 100%; aspect-ratio: 402 / calc(var(--row1) + 293.5);
   /* Only an outline, filled with the page. The top
      corners are the keyboard's own; the bottom ones are the phone's. */
-  background: var(--page); border-radius: 3.98% 3.98% 15.4% 15.4% / 4.55% 4.55% 17.67% 17.67%;
+  background: var(--page); border-radius: 3.98% 3.98% 15.4% 15.4% / 4.85% 4.85% 18.85% 18.85%;
   box-shadow: inset 0 0 0 1px var(--ghost);
   user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
@@ -104,13 +106,13 @@
 
 /* The bar: the Tidy key, three suggestions, the mic. The Tidy key is Tidy's
    only feedback: it says "Tidying…" while it works, easing wider to fit, and
-   eases back to "Tidy" when the tidy lands. A capsule with no fill: 18pt
-   "Tidy" with 20pt either side, 76pt wide (114 for "Tidying…"). */
+   eases back to "Tidy" when the tidy lands. A capsule with no fill: 17pt
+   "Tidy" with 20pt either side, 74pt wide (110 for "Tidying…"). */
 :where(.phone) .pill {
-  --wide: 76;
-  left: calc(var(--gap) * var(--p)); top: calc(var(--top) * var(--p)); width: calc(var(--wide) * var(--p)); height: calc(var(--side) * var(--p));
+  --wide: 74;
+  left: calc(var(--left) * var(--p)); top: calc(var(--top) * var(--p)); width: calc(var(--wide) * var(--p)); height: calc(var(--side) * var(--p));
   border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--key-line);
-  color: var(--key-ink); font: 400 calc(18 * var(--p))/1 var(--sans);
+  color: var(--key-ink); font: 400 calc(17 * var(--p))/1 var(--sans);
   transition: transform .09s ease, background .09s ease, width .4s cubic-bezier(.25, .8, .25, 1), opacity .35s ease, visibility 0s,
     translate .5s cubic-bezier(.34, 1.4, .64, 1), scale .5s cubic-bezier(.34, 1.4, .64, 1);
 }
@@ -119,7 +121,7 @@
 :where(.phone) .pill .tl { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; transition: opacity .2s ease .1s; }
 :where(.phone) .pill .busy-tl, :where(.phone) .kb[data-state="busy"] .pill .tl { opacity: 0; transition: opacity .1s ease; }
 :where(.phone) .kb[data-state="busy"] .pill .busy-tl { opacity: 1; transition: opacity .2s ease .1s; }
-:where(.phone) .kb[data-state="busy"] .pill { --wide: 114; }
+:where(.phone) .kb[data-state="busy"] .pill { --wide: 110; }
 /* While you dictate the bar is only about that: the Tidy key steps aside, and
    comes back once the words have landed. */
 :where(.phone) .kb[data-state="live"] .pill, :where(.phone) .kb[data-state="writing"] .pill {
@@ -142,7 +144,7 @@
 }
 :where(.phone) .mic.down { transform: translateY(calc(1.2 * var(--p))) scale(0.97); transition-duration: .05s; }
 :where(.phone) .mic.down .disc { filter: brightness(0.9); transition-duration: .25s, .05s; }
-:where(.phone) .mic svg { position: absolute; inset: 0; margin: auto; width: calc(28 * var(--p)); height: calc(28 * var(--p)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: opacity .2s ease; }
+:where(.phone) .mic svg { position: absolute; inset: 0; margin: auto; width: calc(18.5 * var(--p)); height: calc(18.5 * var(--p)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: opacity .2s ease; }
 :where(.phone) .mic .talk rect, :where(.phone) .mic .stop rect { fill: currentColor; stroke: none; }
 :where(.phone) .mic .stop, :where(.phone) .kb[data-state="live"] .mic .talk { opacity: 0; }
 :where(.phone) .kb[data-state="live"] .mic .stop { opacity: 1; }
@@ -157,7 +159,7 @@
 @keyframes face-on { 0%, 40% { opacity: 0; scale: .4; } 62%, 100% { opacity: 1; scale: 1; } }
 /* Writing it up: once the mic has turned back it dims, and a short white arc
    fades in and runs round inside the circle, 3pt in from its edge, once
-   round in 1.1s, as in the app. */
+   round in 1.1s, as in the app (the arc's drawing is in points). */
 :where(.phone) .kb[data-state="writing"] .mic .disc { color: rgba(255, 255, 255, 0.5); transition-delay: .55s, 0s; }
 :where(.phone) .arc {
   position: absolute; left: calc(var(--mic-x) * var(--p)); top: calc(var(--top) * var(--p)); width: calc(var(--side) * var(--p)); height: calc(var(--side) * var(--p));
@@ -168,39 +170,39 @@
 :where(.phone) .kb[data-state="writing"] .arc path { animation: round 1.1s linear infinite; }
 @keyframes round { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 
-/* The middle of the bar, from 6pt past the Tidy key to 6pt short of the mic:
+/* The middle of the bar, from 8pt past the Tidy key to 8pt short of the mic:
    three suggestions, or "Writing it up…", or after a tidy only Undo. The
    suggestions are faint, as every key but Tidy's is; the middle one is the
    autocorrection, in bold. */
-:where(.phone) .mid { left: calc((var(--gap) + 82) * var(--p)); top: calc(var(--top) * var(--p)); width: calc((272 - 2 * var(--gap)) * var(--p)); height: calc(var(--side) * var(--p)); }
+:where(.phone) .mid { left: calc((var(--left) + 82) * var(--p)); top: calc(var(--top) * var(--p)); width: calc((var(--mic-x) - 8 - var(--left) - 82) * var(--p)); height: calc(var(--side) * var(--p)); }
 :where(.phone) .sugg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); pointer-events: none; transition: opacity .2s ease; }
-:where(.phone) .sugg .s { display: grid; place-items: center; overflow: hidden; font: 400 calc(16 * var(--p))/1 var(--sans); color: var(--ghost-legend); white-space: nowrap; }
+:where(.phone) .sugg .s { display: grid; place-items: center; overflow: hidden; font: 400 calc(17 * var(--p))/1 var(--sans); color: var(--ghost-legend); white-space: nowrap; }
 :where(.phone) .sugg .s:nth-child(2) { font-weight: 600; }
-:where(.phone) .sugg i { position: absolute; top: calc(7.5 * var(--p)); width: 1px; height: calc(27 * var(--p)); background: var(--ghost); }
+:where(.phone) .sugg i { position: absolute; top: calc(5 * var(--p)); width: 1px; height: calc(18 * var(--p)); background: var(--ghost); }
 :where(.phone) .sugg i:nth-of-type(1) { left: 33.33%; } :where(.phone) .sugg i:nth-of-type(2) { left: 66.67%; }
 /* A line only between two words: an empty bar has none (iphone.js). */
 :where(.phone) .sugg i:not(.on) { display: none; }
 :where(.phone) .status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font: 400 calc(16 * var(--p))/1 var(--sans); color: var(--ink); white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
-/* Undo: a circle like the Tidy key, the mic's size, 6pt left of it, from the
+  font: 500 calc(15 * var(--p))/1 var(--sans); color: var(--ink); white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+/* Undo: a circle like the Tidy key, the mic's size, 12pt left of it, from the
    tidy landing until you type again. */
 :where(.phone) .undo {
-  position: absolute; right: 0; top: 0; width: calc(var(--side) * var(--p)); height: calc(var(--side) * var(--p)); border-radius: 50%;
+  position: absolute; right: calc(4 * var(--p)); top: 0; width: calc(var(--side) * var(--p)); height: calc(var(--side) * var(--p)); border-radius: 50%;
   display: grid; place-items: center; color: var(--key-ink); box-shadow: inset 0 0 0 1px var(--key-line);
   opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s;
 }
 :where(.phone) .undo:active { background: var(--key-down); }
-:where(.phone) .undo svg { width: calc(25 * var(--p)); height: calc(25 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:where(.phone) .undo svg { width: calc(16.5 * var(--p)); height: calc(16.5 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :where(.phone) .kb[data-state="done"] .undo { opacity: 1; visibility: visible; transition-delay: .1s, 0s; }
 /* The voice: Tidy's red squiggle while you dictate. It runs out of the mic,
    so its canvas reaches 1pt short of the circle, from 16pt past the Tidy
-   key's place (24pt to 351pt); then it lets go and settles 29pt short of the
-   circle (24pt to 322pt), faded out at both ends (iphone.js). */
-:where(.phone) .wave { position: absolute; z-index: 1; left: calc(-66 * var(--p)); top: calc(-2 * var(--p)); width: calc((343 - 2 * var(--gap)) * var(--p)); height: calc(46 * var(--p)); pointer-events: none; }
+   key's place (19.5pt to 369.5pt); then it lets go and settles 29pt short of
+   the circle (19.5pt to 340.5pt), faded out at both ends (iphone.js). */
+:where(.phone) .wave { position: absolute; z-index: 1; left: calc(-66 * var(--p)); top: calc(-9 * var(--p)); width: calc((var(--mic-x) - 1 - var(--left) - 16) * var(--p)); height: calc(46 * var(--p)); pointer-events: none; }
 /* "Writing it up…" takes the squiggle's place, across the bar from the Tidy
    key's place to 14pt short of the mic, the Tidy key being away. It comes in
    as the squiggle fades where it is. */
-:where(.phone) .writing-status { left: calc(-82 * var(--p)); right: calc(8 * var(--p)); }
+:where(.phone) .writing-status { left: calc(-82 * var(--p)); right: calc(6 * var(--p)); }
 :where(.phone) .kb[data-state="writing"] .writing-status { opacity: 1; visibility: visible; transition-delay: .2s; }
 :where(.phone) .kb[data-state]:not([data-state=""]) .sugg { opacity: 0; }
 

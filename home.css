@@ -12,7 +12,7 @@
 
 main.duo {
   --W: min(680px, 100%);               /* the Mac's keyboard */
-  --w: calc(var(--W) * 0.4113);        /* the iPhone's: the same height (its keyboard is 402 × 367.5pt) */
+  --w: calc(var(--W) * 0.4388);        /* the iPhone's: the same height (its keyboard is 402 × 344.5pt) */
   min-height: 100svh; width: 100%; overflow-x: clip;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 96px 20px 48px;
