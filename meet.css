@@ -1,0 +1,45 @@
+/* Meetings, under the two keyboards: one picture of the recorder, framed by
+   the same architectural hairlines as the Mac's text field, and two lines
+   under it. Nothing else.
+
+   .shot holds the Meetings window twice, light and dark, and shows the one
+   that matches the page: the system's appearance, or the site's own switch. */
+
+.meet {
+  --W: min(680px, 100% - 40px);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 120px 0 140px;
+}
+
+.meet .shot { position: relative; z-index: 1; width: var(--W); margin: 0; }
+.meet .shot img { display: block; width: 100%; height: auto; }
+.meet .shot::before, .meet .shot::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.meet .shot::before {
+  inset: 0 -64px; border-block: 1px solid var(--rule);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+.meet .shot::after {
+  inset: -32px 0; border-inline: 1px solid var(--rule);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
+.meet .shot .dark { display: none; }
+:root[data-theme="dark"] .meet .shot .light { display: none; }
+:root[data-theme="dark"] .meet .shot .dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .meet .shot .light { display: none; }
+  :root:not([data-theme="light"]) .meet .shot .dark { display: block; }
+}
+
+.meet h2 { margin: 56px 0 6px; font: 500 13px/24px var(--sans); color: var(--muted); }
+.meet p { margin: 0; width: var(--W); max-width: 30em; font-size: 15px; line-height: 1.55; text-align: center; text-wrap: balance; }
+/* One sentence a line, each balanced on its own when a phone wraps it. */
+.meet p span { display: block; }
+
+@media (max-width: 600px) {
+  .meet { padding: 80px 0 96px; }
+  .meet .shot::before { inset-inline: -20px; }
+  .meet h2 { margin-top: 44px; }
+}

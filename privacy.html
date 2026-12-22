@@ -60,6 +60,7 @@
       <p>On iPhone, Tidy&rsquo;s keyboard records your voice itself, from when you press the mic key until you tap it again, and turns it into text right there. If the keyboard can&rsquo;t record, the mic key opens the Tidy app to listen instead. After a note it records, the app keeps the microphone ready for 15 minutes, or the time you choose, so your next press starts at once. While it&rsquo;s ready iOS shows the orange dot, and the sound is thrown away as it arrives, apart from about the last half second, held in memory so your first word isn&rsquo;t cut off.</p>
       <p>On the Mac, Tidy listens while you hold fn, and for a moment after you let go so your last word isn&rsquo;t cut off.</p>
       <p>Nothing becomes a note until you press, and the audio is turned into text on the device and never kept.</p>
+      <p>Tidy for Mac also records meetings, only after you click Record. A meeting&rsquo;s audio is kept on the Mac until its transcript is saved, and then deleted.</p>
     </div>
   </section>
 
@@ -80,7 +81,8 @@
   <section class="note">
     <h2>On the Mac</h2>
     <div>
-      <p>Tidy for Mac works the same way, on device. Deleting it leaves its settings and its log, tidy-debug.log in your home folder. Its only network requests are a daily check of its update feed on GitHub, and the update itself when you install one. Nothing you write or say goes with them.</p>
+      <p>Tidy for Mac works the same way, on device. A meeting you record is transcribed on the Mac, and its transcript stays there, in Tidy&rsquo;s folder, until you delete it. Voices are told apart on the Mac too, and nothing about anyone&rsquo;s voice is kept. That uses open speaker models that come inside Tidy: pyannote&rsquo;s community-1 segmentation and WeSpeaker embedding, with PLDA by BUT Speech@FIT, converted to Core ML by Fluid Inference, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Tidy also comes with NVIDIA&rsquo;s Parakeet TDT 0.6B v3 speech recognition model, converted to Core ML and compressed by Fluid Inference, under the same licence. Tidy&rsquo;s notes on a meeting are written by Apple Intelligence on the Mac, and importing from Granola reads only the files you choose. To offer to record a call, Tidy checks which apps are using a microphone; it never hears them. With calendar access, Tidy reads a meeting&rsquo;s event for its name and who was invited, and only reads.</p>
+      <p>Deleting Tidy leaves its settings, its log, tidy-debug.log in your home folder, and your meeting transcripts. Its only network requests are a daily check of its update feed on GitHub, and the update itself when you install one. Nothing you write or say goes with them.</p>
     </div>
   </section>
 
