@@ -4,7 +4,11 @@
    between two hairline verticals, each note ruled off by a hairline that runs
    on past the column and fades. Labels on the left, notes on the right. The
    only things drawn solid are keycaps, the same caps as the keyboard's, and
-   they are real: press your own keys and the matching caps go down. */
+   they are real: press your own keys and the matching caps go down.
+
+   The notes come in three parts, as on the home page: Tidy, Dictation and
+   Meetings, each named in the column like a chapter, with what you do on the
+   Mac and then on iPhone. What goes for all three comes after them. */
 
 main { overflow-x: clip; }
 .sheet { position: relative; width: min(760px, 100% - 24px); margin: 0 auto; padding: 136px 0 80px; }
@@ -25,7 +29,15 @@ main { overflow-x: clip; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
 }
-.note h2 { margin: 0; font: 500 13px/24px var(--sans); color: var(--muted); }
+/* A part: its name above its notes, with room before it to start a chapter. */
+.part { padding-top: 104px; }
+.intro + .part { padding-top: 28px; }
+.part > h2 { margin: 0 0 22px; padding: 0 32px; font: 600 24px/1.2 var(--display); letter-spacing: -0.02em; }
+.note > :is(h2, h3) { margin: 0; font: 500 13px/24px var(--sans); color: var(--muted); }
+/* In a part the label is the device, in ink; the notes' own names sit in
+   the text, small and grey, as the labels were. */
+.part .note > h3 { color: var(--ink); }
+.note h4 { margin: 26px 0 6px; font: 500 13px/20px var(--sans); color: var(--muted); }
 .note p, .note ul { margin: 0 0 12px; line-height: 1.6; text-wrap: pretty; }
 .note div > :last-child { margin-bottom: 0; }
 .note ul { padding-left: 1.1em; }
@@ -37,7 +49,7 @@ a.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline
 a.u:hover { text-decoration-style: wavy; text-decoration-color: var(--red); text-decoration-skip-ink: none; }
 
 /* What fn does, keys on the left. */
-.shortcuts { row-gap: 14px; }
+.shortcuts { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 16px; row-gap: 14px; margin: -2px 0 18px; }
 .shortcuts dt, .shortcuts dd { margin: 0; min-height: 28px; display: flex; align-items: center; }
 .shortcuts dt { grid-column: 1; }
 .shortcuts dd { grid-column: 2; line-height: 1.45; text-wrap: pretty; }
@@ -76,7 +88,11 @@ a.u:hover { text-decoration-style: wavy; text-decoration-color: var(--red); text
   .intro h1 { font-size: 25px; }
   .intro p { font-size: 16px; }
   .note { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 24px 20px; }
-  .shortcuts { grid-template-columns: 5rem minmax(0, 1fr); column-gap: 14px; row-gap: 12px; }
+  .part { padding-top: 80px; }
+  .intro + .part { padding-top: 20px; }
+  .part > h2 { margin-bottom: 16px; padding: 0 20px; font-size: 21px; }
+  .note h4 { margin-top: 22px; }
+  .shortcuts { grid-template-columns: 5rem minmax(0, 1fr); column-gap: 14px; row-gap: 12px; margin-top: 4px; }
   .foot > span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cap { transition: none; } }

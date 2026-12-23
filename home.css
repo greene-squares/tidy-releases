@@ -1,69 +1,95 @@
-/* Tidy's home page: its two keyboards, the Mac's and the iPhone's, on one
-   stage. Each has its own text field and, under it, a quiet download.
+/* Tidy's home page: its three uses, one after another (Tidy, Dictation,
+   Meetings), each a chapter of its own: its name and a line or two, set as
+   the About page's title and its lines are (about.css), then the one thing
+   shown working, with wide space between them.
 
-   On a wide screen they stand side by side, drawn the same height: the
-   iPhone's keyboard is 0.41 as wide as the Mac's. Their fields start level and
-   their keyboards end level. Narrower, they stack, whole. On a phone the Mac's
-   keyboard runs off the screen's right edge, big enough to press, and the
-   iPhone's sits at the bottom, where the real one would.
+   Tidy and Dictation show the Mac and the iPhone in turn, never side by side.
+   Wider than a phone they share one place: the Mac's window and keyboard,
+   then the iPhone in the same spot, centred, as tall as the Mac's (it's 0.44
+   as wide), so nothing below moves when they change over. The section's
+   data-turn says which is showing; show.js changes it, the one fading out
+   before the other fades in. On a phone they stack, the iPhone's keyboard
+   from edge to edge, as the real one is, and each is on screen by itself.
+   The first use has both downloads, once, under the two.
 
-   keyboard.css and iphone.css draw the keyboards, each scoped to its own box
-   (.mac, .phone), and play.css the Mac's tip; this file only places them. */
+   mac.css and iphone.css draw the two, each scoped to its own box (.mac,
+   .phone); this file only places them, and frames the Meetings window. */
 
-main.duo {
-  --W: min(680px, 100%);               /* the Mac's keyboard */
-  --w: calc(var(--W) * 0.4388);        /* the iPhone's: the same height (its keyboard is 402 × 344.5pt) */
-  min-height: 100svh; width: 100%; overflow-x: clip;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 96px 20px 48px;
+main.uses { width: 100%; overflow-x: clip; }
+
+.use {
+  --W: min(680px, 100% - 40px);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 200px 0 0;
 }
-.duo > .mac { width: var(--W); display: flex; flex-direction: column; }
-.duo > .mac > .line, .duo > .mac > .stage { width: 100%; }
-.duo > .phone { width: var(--w); scroll-margin-top: 72px; }
-.duo > .dl { margin-top: 26px; }
+.use:first-of-type { padding-top: 112px; }
+.use:last-of-type { padding-bottom: 160px; }
+.use h2 { margin: 0 0 14px; width: var(--W); font: 600 30px/1.2 var(--display); letter-spacing: -0.025em; text-align: center; text-wrap: balance; }
+.use p { margin: 0 0 56px; width: var(--W); max-width: 34em; font-size: 17px; line-height: 1.5; color: var(--muted); text-align: center; text-wrap: balance; }
+/* One sentence a line, each balanced on its own when a phone wraps it. */
+.use p span { display: block; }
 
-/* ---- Stacked, between a phone and a wide screen ------------------------------------ */
-/* A little smaller, so both fit a tablet held upright. The iPhone's sides stop
-   short of the Mac's download, so it doesn't look boxed in by them. */
-@media (min-width: 601px) and (max-width: 899px) {
-  main.duo { --W: min(600px, 100%); padding-top: 80px; }
-  .duo > .mac + .dl { margin-bottom: 40px; }
-  .duo > .phone .kb::before { height: 160px; }
+/* ---- The Mac and the iPhone, in turn ------------------------------------------------ */
+.pair { width: var(--W); display: flex; flex-direction: column; align-items: center; }
+.pair > .mac { width: 100%; }
+.pair > .dl { margin-top: 24px; }
+
+@media (min-width: 601px) {
+  .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: stretch; }
+  .pair > .mac, .pair > .phone { grid-area: 1 / 1 / 2 / -1; justify-self: center; }
+  /* As tall as the Mac's, whose height alone sets the row's (contain). */
+  .pair > .phone { width: 43.88%; contain: size layout style; scroll-margin-top: 220px; }
+  .pair > .phone .line { min-height: 0; overflow: hidden; }
+  .pair > .dl { grid-row: 2; margin-top: 32px; }
+  .pair > .mac-dl { grid-column: 1; justify-self: end; }
+  .pair > .ip-dl { grid-column: 2; justify-self: start; }
+  .pair > .mac-dl:last-child { grid-column: 1 / -1; justify-self: center; }
+
+  /* The changeover: the one showing fades out, then the other fades in. */
+  .use[data-turn] .pair > :is(.mac, .phone) { transition: opacity .4s ease .35s, visibility 0s .35s; }
+  .use[data-turn="mac"] .pair > .phone, .use[data-turn="phone"] .pair > .mac { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+}
+@media (min-width: 601px) and (prefers-reduced-motion: reduce) {
+  .use[data-turn] .pair > :is(.mac, .phone) { transition: none; }
 }
 
-/* ---- Side by side ---------------------------------------------------------------- */
-/* The two share the page's rows: field, tip, keyboard, download. The iPhone
-   has no tip, so its field takes the first two rows; its keyboard sits at the
-   bottom of the third, level with the Mac's. */
-@media (min-width: 900px) {
-  main.duo {
-    --W: min(680px, 50vw);
-    display: grid; grid-template-columns: var(--W) var(--w); grid-template-rows: repeat(4, auto);
-    column-gap: 120px; justify-content: center; align-content: center; align-items: start;
-    padding: 110px 20px 50px;
-  }
-  .duo > .mac, .duo > .phone { display: grid; grid-template-rows: subgrid; grid-row: 1 / 4; width: 100%; }
-  .duo > .mac { grid-column: 1; }
-  .duo > .phone { grid-column: 2; }
-  .duo > .phone > .line { grid-row: 1 / 3; margin-bottom: 0; }
-  .duo > .phone > .stage { grid-row: 3; align-self: end; }
-  .duo > .dl { grid-row: 4; justify-self: center; }
-  .duo > .mac + .dl { grid-column: 1; margin-bottom: 0; }
-  .duo > .phone + .dl { grid-column: 2; }
-}
-
-/* ---- On a phone ------------------------------------------------------------------- */
 @media (max-width: 600px) {
-  main.duo { align-items: stretch; justify-content: flex-start; padding: 52px 0 0; }
-  .duo > .mac { width: auto; padding: 0 20px; }
-  .duo > .mac > .slot { height: 44px; }
-  /* Most of the Mac's keyboard, cut off by the screen's right edge. */
-  .duo > .mac > .stage { align-self: flex-start; width: calc((100vw - 40px) * 1.36); }
-  .duo > .dl { align-self: center; }
-  .duo > .mac + .dl { margin: 8px 0 0; }
-  /* The iPhone's fills the rest, its field and keyboard at the bottom. */
-  .duo > .phone { width: 100%; flex: 1; display: flex; flex-direction: column; }
-  .duo > .phone > .line { height: calc(2 * 1.55em + 26px); }
-  .duo > .phone > .stage { padding-top: 12px; padding-bottom: 3px; }
-  .duo > .phone + .dl { margin: 10px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .use { padding-top: 136px; }
+  .use:first-of-type { padding-top: 76px; }
+  .use:last-of-type { padding-bottom: 112px; }
+  .use h2 { font-size: 25px; }
+  .use p { margin-bottom: 44px; }
+  .pair { width: 100%; }
+  .pair > .mac { width: calc(100% - 40px); }
+  .pair > .phone { width: 100%; margin-top: 64px; scroll-margin-top: 72px; }
+  .pair > .mac-dl + .phone { margin-top: 56px; }
+  .pair > .phone .stage { padding: 22px 3px 3px; }
+  .pair > .ip-dl { margin-top: 16px; }
 }
+
+/* ---- Meetings: the window itself -------------------------------------------------- */
+/* The meeting's notes, cut from the window, at the size the app draws them,
+   in a hairline with the Mac window's corners. It shows light or dark with
+   the page: the system's appearance, or the site's own switch. */
+/* The meeting page of Tidy's window, drawn by the app itself (Tidy --snapshot
+   OUT window-meeting light|dark, from a build with its own bundle id), cropped
+   to its reading column with 32 pt all round, at 2x. */
+.use .shot { position: relative; width: min(var(--W), 664px); margin: 0; border-radius: 12px; overflow: hidden; }
+.use .shot img { display: block; width: 100%; height: auto; }
+.use .shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ghost); pointer-events: none; }
+.use .shot .dark { display: none; }
+:root[data-theme="dark"] .use .shot .light { display: none; }
+:root[data-theme="dark"] .use .shot .dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .use .shot .light { display: none; }
+  :root:not([data-theme="light"]) .use .shot .dark { display: block; }
+}
+
+/* The iPhone's own band, after Meetings: its name small and grey, its two
+   lines, the keyboard at its own height, and its download under it. */
+.band h2 { margin-bottom: 6px; font: 500 13px/24px var(--sans); letter-spacing: 0; color: var(--muted); }
+.band p { margin-bottom: 40px; font-size: 15px; line-height: 1.55; }
+.band .pair > .phone { width: min(320px, 100%); contain: none; }
+.band .pair > .phone .line { min-height: calc(2 * 1.55em + 96px); }
+.band .pair > .ip-dl { grid-column: 1 / -1; justify-self: center; }
+@media (max-width: 600px) { .band .pair > .phone { width: 100%; margin-top: 0; } }

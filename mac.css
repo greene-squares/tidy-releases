@@ -1,72 +1,61 @@
-/* Tidy for Mac on the home page: the website is a keyboard.
+/* Tidy for Mac, shown working (mac.js plays it): an app's window, the app's
+   pill under it, and under that the corner of the keyboard, where fn is.
 
-   A white keyboard (a dark one in dark mode), a text field drawn in faint
-   hairlines above it, and nothing else that asks for attention. Only fn, the
-   one key Tidy uses, is a real key; the rest are faint outlines. Press one, on
-   your own keyboard or on this one, and it sinks with its legend lit red.
-   play.js plays it, and play.css adds its tip. The keyboard is drawn in CSS
-   and sized in container units, so it scales as one piece.
+   Everything is an outline but fn, the one key Tidy uses, and the pill. The
+   window has no fill and no shadow: a hairline round it and under its title,
+   three empty circles for its buttons. The keyboard is the home page's, drawn
+   in CSS and sized in container units, but only its last two rows show,
+   fading out to the right and the top, so it reads as the corner of the
+   Mac's keyboard under the window. Nothing here is for the visitor to press.
 
-   Every rule is scoped to the keyboard's own box, .mac, so the iPhone's
-   keyboard can share the home page with it (home.css lays the two out).
-   :where() adds no specificity. */
+   Every rule is scoped to the box, .mac, so the iPhone's keyboard can share
+   the page with it (home.css lays them out). :where() adds no specificity. */
 
-/* ---- The line the keyboard writes ------------------------------------------- */
-/* The field: a text input drawn like a plan. No fill: four hairlines in the
-   faintest grey that run on past the corners and fade, like construction
-   lines. Clicking in darkens them a little. As wide as the keyboard, so the
-   two read as one drawing. */
+:where(.mac) { position: relative; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; cursor: default; }
+
+/* ---- The window ------------------------------------------------------------------- */
+:where(.mac) .win { position: relative; z-index: 1; border-radius: 12px; background: var(--page); box-shadow: inset 0 0 0 1px var(--ghost); }
+:where(.mac) .chrome {
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border-bottom: 1px solid var(--rule); font: 400 13px/1 var(--sans); color: var(--muted); white-space: nowrap;
+}
+:where(.mac) .chrome i { flex: none; width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ghost); }
+:where(.mac) .chrome i:nth-of-type(3) { margin-right: 10px; }
+:where(.mac) .chrome b { font-weight: 600; color: var(--ink); }
+:where(.mac) .head { padding: 18px 20px 0; font: 600 17px/1.3 var(--sans); letter-spacing: -0.01em; }
+
+/* ---- The text Tidy works on -------------------------------------------------------- */
 :where(.mac) .line {
-  position: relative; z-index: 1;
-  width: min(780px, 100%, max(520px, (100svh - 420px) * 2.5));
-  margin: 0 0 clamp(6px, 1.2vh, 12px); padding: 16px 18px;
-  font: 400 16px/1.55 var(--sans); letter-spacing: -0.008em; text-align: left; cursor: text;
+  position: relative; min-height: calc(3 * 1.55em + 34px); padding: 14px 20px 20px;
+  font: 400 16px/1.55 var(--sans); letter-spacing: -0.008em; text-align: left;
 }
-:where(.mac) .line::before, :where(.mac) .line::after { content: ""; position: absolute; z-index: -1; pointer-events: none; transition: border-color .2s ease; }
-:where(.mac) .line::before {
-  inset: 0 -64px; border-block: 1px solid var(--rule);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
-}
-:where(.mac) .line::after {
-  inset: -32px 0; border-inline: 1px solid var(--rule);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-}
-:where(.mac) .line:focus-within::before, :where(.mac) .line:focus-within::after { border-color: var(--rule-focus); }
-:where(.mac) .line .text { display: inline; outline: none; white-space: pre-wrap; }
-:where(.mac) .line:focus-within .caret { display: none; }
+:where(.mac) .head + .line { padding-top: 6px; }
+:where(.mac) .line .text { display: inline; white-space: pre-wrap; transition: opacity .2s ease, filter .2s ease; }
 :where(.mac) .line .text:empty::after { content: "\200b"; }
-:where(.mac) .line { min-height: calc(3.1em + 32px); }
-:where(.mac) .line ::selection { background: var(--sel); }
-:where(.mac) .line .text { transition: opacity .2s ease, filter .2s ease; }
 /* The selection, as macOS draws it: all at once, line by line. */
-:where(.mac) .line .hl { padding: 0.06em 0; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:where(.mac) .line .hl { padding: 0.06em 0; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color .12s ease; }
 :where(.mac) .line.sel .hl { background: var(--sel); }
 :where(.mac) .line.sel .caret { animation: none; opacity: 0; }
 :where(.mac) .line.out .text { opacity: 0; filter: blur(5px); }
-:where(.mac) .line .err { text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-skip-ink: none; }
+:where(.mac) .line .err { text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-skip-ink: none; transition: text-decoration-color .14s ease; }
+/* A slip straightens: its squiggle fades, the right word lands with the
+   letters Tidy changed in red, and a moment later they settle to ink. */
+:where(.mac) .line .err.mend { text-decoration-color: transparent; }
+:where(.mac) .line .fixed { transition: color .6s ease; }
+:where(.mac) .line .fixed.now { color: var(--red); }
+/* A note as it's heard: grey, its fillers struck out once it's said. */
 :where(.mac) .line .heard { color: var(--muted); }
 :where(.mac) .line .filler { color: var(--faint); text-decoration: line-through; }
-:where(.mac) .caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 2px; background: var(--ink); animation: mac-blink 1.1s steps(1) infinite; }
+:where(.mac) .caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 2px; vertical-align: -0.17em; background: var(--ink); animation: mac-blink 1.1s steps(1) infinite; }
 @keyframes mac-blink { 50% { opacity: 0; } }
 
-/* ---- The keyboard ---------------------------------------------------------------- */
-:where(.mac) .kb {
-  container-type: inline-size; width: 100%;
-  padding: clamp(8px, 1.7vw, 18px); border-radius: clamp(12px, 2vw, 22px);
-  /* Only an outline, filled with the page. */
-  background: var(--page); box-shadow: inset 0 0 0 1px var(--ghost);
-  user-select: none; -webkit-user-select: none; touch-action: manipulation;
-}
 /* ---- The app's pill: "Tidying", "Listening" ---------------------------------------- */
-/* Between the text and the keyboard, where the eye already is: the words
-   change just above it while it works. Above the keyboard, so the keyboard's
-   fill doesn't cut its shadow off. */
-:where(.mac) .hud { position: relative; z-index: 2; height: 58px; margin-bottom: clamp(6px, 1.2vh, 12px); display: grid; place-items: center; }
+/* Between the window and the keyboard, where the eye already is: the words
+   change just above it while it works. */
+:where(.mac) .hud { position: relative; z-index: 2; height: 46px; margin: 18px 0; display: grid; place-items: center; }
 /* As in the app (HUD.swift): 46pt tall in every state, the words at the top
    and the line at the bottom of the 28pt inside it, with room between them for
-   a loud voice. A result has no line, so its words sit in the middle. */
+   a loud voice. */
 :where(.mac) .pill {
   box-sizing: border-box; position: relative; display: grid; justify-content: center; align-content: start; height: 46px; padding: 9px 16px; border-radius: 13px;
   background: #17171a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.18);
@@ -75,15 +64,26 @@
 }
 :where(.mac) .hud.on .pill { opacity: 1; transform: none; transition: opacity .22s ease-out, transform .22s ease-out, width .36s cubic-bezier(.25, 1, .4, 1); }
 :where(.mac) .pill .title { display: block; width: max-content; white-space: nowrap; text-align: center; }
-:where(.mac) .hud.note .title { line-height: 28px; }
-:where(.mac) .hud.note .squig { visibility: hidden; }
 /* Only as much of the line as is under the words shows, fading at each end. */
 :where(.mac) .pill .squig { position: absolute; left: 50%; bottom: 9px; height: 10px; translate: -50% 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 :where(.mac) .pill path { fill: none; stroke: #e04b3f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-:where(.mac) .stage { position: relative; width: min(780px, 100%, max(520px, (100svh - 420px) * 2.5)); }
-:where(.mac) .kb { position: relative; z-index: 1; }
+/* ---- The corner of the keyboard ------------------------------------------------------ */
+/* The keyboard as wide as the window, its last two rows, fading out to the
+   right and the top. On a phone the keys stay big enough to read, and more of
+   the row is cut off. */
+:where(.mac) .corner {
+  -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 86%), linear-gradient(0deg, #000 62%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 42%, transparent 86%), linear-gradient(0deg, #000 62%, transparent);
+  mask-composite: intersect;
+}
+:where(.mac) .kb {
+  container-type: inline-size; position: relative; width: 100%;
+  padding: clamp(8px, 1.7vw, 18px); border-radius: clamp(12px, 2vw, 22px);
+  background: var(--page); box-shadow: inset 0 0 0 1px var(--ghost);
+}
 :where(.mac) .rows { --gap: 0.72cqw; --u: calc((100cqw - 13.5 * var(--gap)) / 14.5); display: flex; flex-direction: column; gap: var(--gap); }
 :where(.mac) .row { display: flex; gap: var(--gap); }
 
@@ -93,17 +93,14 @@
   border-radius: calc(var(--u) * 0.12);
   background: linear-gradient(180deg, var(--cap-hi), var(--cap-lo));
   box-shadow: 0 0 0 0.5px var(--cap-edge), 0 max(1px, 0.1cqw) 0 0.5px var(--cap-drop), 0 0.25cqw 0.4cqw -0.15cqw rgba(0, 0, 0, 0.1);
-  color: var(--legend-dim); font-family: var(--sans); cursor: pointer;
+  color: var(--legend-dim); font-family: var(--sans);
   transition: transform .09s ease, box-shadow .09s ease, background .09s ease, color .09s ease;
 }
 :where(.mac) .k.on { color: var(--legend); }
-:where(.mac) .k:hover { background: linear-gradient(180deg, var(--cap-hover)); }
-/* The keyboard as a drawing: every key Tidy doesn't use is a faint outline, so
-   the keyboard fades to a sketch and the keys that matter stay real. */
+/* Every key Tidy doesn't use is a faint outline, so the keyboard fades to a
+   sketch and fn stays real. */
 :where(.mac) .k:not(.on) { background: transparent; box-shadow: inset 0 0 0 1px var(--ghost); color: var(--ghost-legend); }
-:where(.mac) .k:not(.on):not(.down):hover { background: var(--ghost-hover); }
-/* A pressed key sinks for real, and the cap lights red from beneath: the light
-   shows through its edge and tints it. The deck around it stays unlit. */
+/* Pressed, fn sinks for real, and the cap lights red from beneath. */
 :where(.mac) .k.down {
   transform: translateY(0.2cqw);
   background: linear-gradient(180deg, color-mix(in srgb, var(--red) var(--lit-hi), var(--cap-hi)), color-mix(in srgb, var(--red) var(--lit-lo), var(--cap-lo)));
@@ -135,10 +132,18 @@
 :where(.mac) .aD .tri { rotate: 180deg; } :where(.mac) .aL .tri { rotate: -90deg; } :where(.mac) .aR .tri { rotate: 90deg; }
 
 @media (max-width: 600px) {
-  /* Half a keyboard, big enough to press, cut off by the screen's right edge. */
-  :where(.mac) .stage { align-self: flex-start; width: calc((100vw - 40px) * 2.05); }
+  :where(.mac) .line { font-size: 15px; padding-inline: 16px; }
+  :where(.mac) .head { padding-inline: 16px; }
+  :where(.mac) .hud { margin: 14px 0; }
+  /* The keys a little bigger than the window allows, cut off on the right. */
+  :where(.mac) .corner { overflow: hidden; }
+  :where(.mac) .corner .kb { width: max(100%, 560px); }
+  :where(.mac) .corner {
+    -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 55%, transparent);
+    mask-image: linear-gradient(90deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 55%, transparent);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.mac) .line .text, :where(.mac) .k { transition: none; }
+  :where(.mac) .line .text, :where(.mac) .k, :where(.mac) .line .err, :where(.mac) .line .fixed { transition: none; }
   :where(.mac) .caret { animation: none; }
 }

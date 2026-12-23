@@ -21,7 +21,7 @@
   })();
 </script>
 <link rel="stylesheet" href="site.css?v=ada4de734e">
-<link rel="stylesheet" href="about.css?v=0c21b9f5b8">
+<link rel="stylesheet" href="about.css?v=d7e832efeb">
 </head>
 <body>
 
@@ -46,20 +46,95 @@
     <p>Select some text and tap fn, or hold fn and speak. It runs on Apple&rsquo;s on-device models, so what you write and say never leaves your Mac.</p>
   </div>
 
-  <dl class="note shortcuts">
-    <dt><span class="keys"><kbd class="cap" data-key="Fn">fn</kbd><span class="hold">tap</span></span></dt>
-    <dd>Fix the spelling, grammar and punctuation of the selected text.</dd>
-    <dt><span class="keys"><kbd class="cap" data-key="Fn">fn</kbd><span class="hold">hold</span></span></dt>
-    <dd>Dictate. Let go, and your words land tidied wherever your cursor is.</dd>
-    <dt><span class="keys"><kbd class="cap" data-key="Meta">&#8984;</kbd><kbd class="cap" data-key="KeyZ">Z</kbd></span></dt>
-    <dd>Undo, if you liked it better before.</dd>
-  </dl>
+  <!-- Three parts, in the home page's order and with its names: Tidy,
+       Dictation, Meetings. In each, what you do on the Mac, then on iPhone.
+       What goes for all three comes after them. -->
+  <section class="part" aria-labelledby="tidy-h">
+    <h2 id="tidy-h">Tidy</h2>
 
+    <div class="note">
+      <h3>Mac</h3>
+      <div>
+        <dl class="shortcuts">
+          <dt><span class="keys"><kbd class="cap" data-key="Fn">fn</kbd><span class="hold">tap</span></span></dt>
+          <dd>Fix the spelling, grammar and punctuation of the selected text.</dd>
+          <dt><span class="keys"><kbd class="cap" data-key="Meta">&#8984;</kbd><kbd class="cap" data-key="KeyZ">Z</kbd></span></dt>
+          <dd>Undo, if you liked it better before.</dd>
+        </dl>
+        <h4>First run</h4>
+        <p>Tidy copies the selection and pastes the fix back, so macOS needs your permission. Setup opens the right list in <b>System Settings &rarr; Privacy &amp; Security</b>.</p>
+        <p>On macOS 27.3 or later, click +, pick Tidy and choose <b>Override System Protections</b>, not Choose Apps. On earlier versions, switch Tidy on.</p>
+        <h4>Formatting</h4>
+        <p>Links, bold and italic survive. Tidy puts each back after fixing the text and pastes rich text, so the app keeps its own fonts. A run whose words were rewritten comes back plain. Bulleted and numbered lists are fixed item by item, and stay lists.</p>
+        <h4>Limits</h4>
+        <ul>
+          <li>Tidy needs selected text to work on.</li>
+          <li>A few apps refuse a pasted replacement, and nothing changes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>iPhone</h3>
+      <div>
+        <p>Tap <b>Tidy</b> to tidy the text you&rsquo;ve selected, or with nothing selected, everything in the field. To go back, tap the undo arrow beside the mic.</p>
+        <p>Tidy&rsquo;s keyboard is the size of Apple&rsquo;s, with its keys and colours, and fixes slips as you type. To keep a word as you typed it, tap delete straight after it&rsquo;s fixed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="dictation-h">
+    <h2 id="dictation-h">Dictation</h2>
+
+    <div class="note">
+      <h3>Mac</h3>
+      <div>
+        <dl class="shortcuts">
+          <dt><span class="keys"><kbd class="cap" data-key="Fn">fn</kbd><span class="hold">hold</span></span></dt>
+          <dd>Dictate. Let go, and your words land tidied wherever your cursor is.</dd>
+        </dl>
+        <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> on its own and speak. A small pill says <b>Listening</b>, its squiggle moving with your voice, for exactly as long as the microphone is on. Let go and Tidy transcribes what you said, drops the ums, the likes and the you-knows, tidies it, and pastes it where your cursor is. It never drops a &ldquo;not&rdquo;.</p>
+        <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> again straight away for the next note. Press any other key while holding it to cancel, so <kbd class="cap s" data-key="Fn">fn</kbd> shortcuts work as they always have.</p>
+        <p>Names and terms it mishears can go under <b>Words to listen for</b> in Settings.</p>
+        <h4>First run</h4>
+        <p>Voice notes also need the microphone. Tidy asks the first time you <span class="chord">hold <kbd class="cap s" data-key="Fn">fn</kbd>.</span></p>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>iPhone</h3>
+      <div>
+        <p>Tap the mic to start, and tap it again to finish. Your words land where you&rsquo;re typing.</p>
+        <p>To dictate, allow the microphone in the Tidy app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="meetings-h">
+    <h2 id="meetings-h">Meetings</h2>
+
+    <div class="note">
+      <h3>Mac only</h3>
+      <div>
+        <p>Click <b>Record</b> in Tidy&rsquo;s window. Tidy writes down who said what: you as <b>Me</b>, and the people on the call by voice, in the order they first speak. It hears any call app without joining the call.</p>
+        <p>When a call starts, Tidy offers to record it, and when it ends, to stop. It never records unless you click Record.</p>
+        <p>Each meeting is a transcript, named after its calendar event or from what was said. With Apple Intelligence on, Tidy writes notes on it too: what it was about, what was decided, who does what, and the dates and numbers said. They&rsquo;re under Meetings in Tidy&rsquo;s window, ready to search, copy or export, and saved as plain JSON in ~/Library/Application Support/Tidy/Meetings, or in a folder you choose in Settings, such as one in Dropbox.</p>
+        <p>To bring in meetings from Granola, click <b>Import&hellip;</b> beside Meetings from Granola in Settings, or drop the files on Tidy&rsquo;s window: a transcript copied from Granola and saved as text, Markdown, RTF or Word, or the CSV from Granola&rsquo;s Settings &rsaquo; Profile &rsaquo; Generate CSV. Granola&rsquo;s own notes come with each meeting.</p>
+        <h4>First run</h4>
+        <p>Recording a meeting needs the microphone too, and <b>System Audio Recording</b> to hear the call. Tidy asks the first time you record. Calendar access is up to you: with it, meetings are named after their event.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="part all">
   <section class="note">
     <h2>Install</h2>
     <div>
-      <p>Open the DMG and drag Tidy into Applications, then open it. It&rsquo;s signed and notarized by Apple, so it opens without a warning. Tidy lives in the menu bar, with no Dock icon.</p>
+      <p>Open the DMG and drag Tidy into Applications, then open it. It&rsquo;s signed and notarized by Apple, so it opens without a warning. Tidy lives in the menu bar and the Dock.</p>
       <p class="get"><a class="cap big" href="https://github.com/greene-squares/tidy-releases/releases/latest/download/Tidy.dmg"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download for Mac</a><span>Free</span></p>
+      <p>Add the keyboard in <b>Settings &rarr; General &rarr; Keyboard &rarr; Keyboards &rarr; Add New Keyboard</b>, and choose Tidy. Then tap Tidy in that list and turn on <b>Allow Full Access</b>. Tidy needs it to record your voice in the keyboard, to pass text between the keyboard and the app on your iPhone, and for the light tap on each key.</p>
+      <p>In any app, tap the globe key to switch to Tidy.</p>
+      <p class="get"><a class="cap big" href="https://apps.apple.com/app/id6846498725"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download for iPhone</a></p>
     </div>
   </section>
 
@@ -71,38 +146,12 @@
   </section>
 
   <section class="note">
-    <h2>First run</h2>
+    <h2>Limits</h2>
     <div>
-      <p>Tidy copies the selection and pastes the fix back, so macOS needs your permission. Setup opens the right list in <b>System Settings &rarr; Privacy &amp; Security</b>.</p>
-      <p>On macOS 27.3 or later, click +, pick Tidy and choose <b>Override System Protections</b>, not Choose Apps. On earlier versions, switch Tidy on.</p>
-      <p>Voice notes also need the microphone. Tidy asks the first time you hold <kbd class="cap s" data-key="Fn">fn</kbd>.</p>
-      <p>Recording a meeting needs the microphone too, and <b>System Audio Recording</b> to hear the call. Tidy asks the first time you record. Calendar access is up to you: with it, meetings are named after their event.</p>
-    </div>
-  </section>
-
-  <section class="note">
-    <h2>Voice notes</h2>
-    <div>
-      <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> on its own and speak. A small pill says <b>Listening</b>, its squiggle moving with your voice, for exactly as long as the microphone is on. Let go and Tidy transcribes what you said, drops the ums, the likes and the you-knows, tidies it, and pastes it where your cursor is. It never drops a &ldquo;not&rdquo;.</p>
-      <p>Hold <kbd class="cap s" data-key="Fn">fn</kbd> again straight away for the next note. Press any other key while holding it to cancel, so <kbd class="cap s" data-key="Fn">fn</kbd> shortcuts work as they always have.</p>
-      <p>Names and terms it mishears can go under <b>Words to listen for</b> in Settings.</p>
-    </div>
-  </section>
-
-  <section class="note">
-    <h2>Meetings</h2>
-    <div>
-      <p>Click <b>Record</b> under Meetings in Tidy&rsquo;s window. Tidy writes down who said what: you as <b>Me</b>, and the people on the call by voice, in the order they first speak. It hears any call app without joining the call.</p>
-      <p>When a call starts, Tidy offers to record it, and when it ends, to stop. It never records unless you click Record.</p>
-      <p>Each meeting is a transcript, named after its calendar event or from what was said. With Apple Intelligence on, Tidy writes notes on it too: what it was about, what was decided, who does what, and the dates and numbers said. They&rsquo;re in the Meetings window, ready to search, copy or export, and saved as plain JSON in ~/Library/Application Support/Tidy/Meetings.</p>
-      <p>To bring in meetings from Granola, click <b>Import from Granola</b> in the Meetings window, or drop the files on it: a transcript copied from Granola and saved as text, Markdown, RTF or Word, or the CSV from Granola&rsquo;s Settings &rsaquo; Profile &rsaquo; Generate CSV. Granola&rsquo;s own notes come with each meeting.</p>
-    </div>
-  </section>
-
-  <section class="note">
-    <h2>Formatting</h2>
-    <div>
-      <p>Links, bold and italic survive. Tidy puts each back after fixing the text and pastes rich text, so the app keeps its own fonts. A run whose words were rewritten comes back plain. Bulleted and numbered lists are fixed item by item, and stay lists.</p>
+      <ul>
+        <li>Voice notes need a keyboard whose <kbd class="cap s" data-key="Fn">fn</kbd> key reaches macOS, such as Apple&rsquo;s. Many other keyboards handle <kbd class="cap s" data-key="Fn">fn</kbd> inside the keyboard, so macOS never sees it.</li>
+        <li>On those keyboards, or if your <kbd class="cap s" data-key="Fn">fn</kbd> switches keyboard language, press <span class="chord"><kbd class="cap s" data-key="Control">&#8963;</kbd><kbd class="cap s" data-key="Alt">&#8997;</kbd><kbd class="cap s" data-key="Meta">&#8984;</kbd><kbd class="cap s" data-key="KeyT">T</kbd></span> to fix the selected text.</li>
+      </ul>
     </div>
   </section>
 
@@ -112,18 +161,7 @@
       <p>Nothing you type or say leaves your Mac. Fixes come from Apple&rsquo;s on-device Foundation Models, or the Mac&rsquo;s spell checker, and voice notes are transcribed on device by Apple&rsquo;s Speech framework. Tidy listens while you hold <kbd class="cap s" data-key="Fn">fn</kbd>, and for a moment after you let go so your last word isn&rsquo;t cut off. The audio isn&rsquo;t kept.</p>
       <p>A meeting is recorded only after you click Record: your microphone, and the call&rsquo;s sound from the Mac. It&rsquo;s transcribed on your Mac, and the recording is deleted once its transcript is saved. Tidy&rsquo;s notes on it are written by Apple Intelligence on your Mac too, and importing from Granola reads only the files you choose. Voices are told apart on your Mac too, and nothing about anyone&rsquo;s voice is kept. To offer to record a call, Tidy checks which apps are using a microphone; it never hears them. With calendar access, Tidy reads a meeting&rsquo;s event for its name and who was invited, and only reads.</p>
       <p>Tidy&rsquo;s only network requests are a daily check of its update feed on GitHub, so it can offer new versions, and the update itself when you install one. Nothing you write or say goes with them. The counts in Tidy&rsquo;s window stay on your Mac.</p>
-    </div>
-  </section>
-
-  <section class="note">
-    <h2>Limits</h2>
-    <div>
-      <ul>
-        <li>Tidy needs selected text to work on.</li>
-        <li>A few apps refuse a pasted replacement, and nothing changes.</li>
-        <li>Voice notes need a keyboard whose <kbd class="cap s" data-key="Fn">fn</kbd> key reaches macOS, such as Apple&rsquo;s. Many other keyboards handle <kbd class="cap s" data-key="Fn">fn</kbd> inside the keyboard, so macOS never sees it.</li>
-        <li>On those keyboards, or if your <kbd class="cap s" data-key="Fn">fn</kbd> switches keyboard language, press <span class="chord"><kbd class="cap s" data-key="Control">&#8963;</kbd><kbd class="cap s" data-key="Alt">&#8997;</kbd><kbd class="cap s" data-key="Meta">&#8984;</kbd><kbd class="cap s" data-key="KeyT">T</kbd></span> to fix the selected text.</li>
-      </ul>
+      <p>Nothing you type or say leaves your iPhone. <a class="u" href="privacy.html">Privacy policy</a>.</p>
     </div>
   </section>
 
@@ -133,6 +171,7 @@
       <p>Found a bug, or want something? <a class="u" href="https://github.com/greene-squares/tidy-releases/issues">Open an issue on GitHub</a>. Say which macOS version and app you were using, and what the text looked like before and after.</p>
     </div>
   </section>
+  </div>
 
   <footer class="note foot">
     <span></span>

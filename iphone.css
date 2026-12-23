@@ -1,18 +1,20 @@
-/* Tidy for iPhone: the home page's second keyboard (iphone.js plays it).
+/* Tidy for iPhone: the keyboard, drawn, playing itself (iphone.js).
 
    A hairline text field over the iPhone keyboard. The keyboard is an outline:
    every key Tidy doesn't add is a faint line, and only Tidy's own keys in the
    bar above them are real, as the app draws them (TopBar.swift): the Tidy
    key, a capsule with no fill and a hairline round it, and the mic, a red
-   circle with a white mic. On a wide screen the phone's two sides rise from
-   the keyboard's edges and fade, like construction lines. On a phone the
-   keyboard sits at the bottom, where the real one would.
+   circle with a white mic. Wider than a phone, the phone is drawn round it,
+   a hairline from the top of its screen. On a phone the keyboard sits at the
+   bottom, where the real one would.
 
    The keyboard is drawn in points of a 402pt-wide iPhone keyboard (--p), so it
    scales as one piece. Its geometry is measured from the iOS Simulator. It
    is as tall as Apple's keyboard, as Tidy's is: Tidy's keys sit in Apple's
    bar, under the 16pt iOS keeps at the top, in line with the first and last
    letters, as far above the first row as the letters are apart.
+
+   Nothing on it is for the visitor to press or select.
 
    Every rule for the keyboard is scoped to its box, .phone, so the home page
    can show it beside the Mac's. :where() adds no specificity. */
@@ -24,10 +26,10 @@
 :root[data-theme="dark"] { --accent: #e04b3f; --key-line: rgba(255, 255, 255, 0.35); --key-down: rgba(255, 255, 255, 0.16); --key-ink: #ffffff; --key-drop: transparent; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #e04b3f; --key-line: rgba(255, 255, 255, 0.35); --key-down: rgba(255, 255, 255, 0.16); --key-ink: #ffffff; --key-drop: transparent; } }
 
-.phone { position: relative; }
+.phone { position: relative; cursor: default; user-select: none; -webkit-user-select: none; }
 
-/* ---- The field: the home page's hairlines, minus its sides. The phone's
-   sides do that job here. ----------------------------------------------------- */
+/* ---- The field: the home page's hairlines, as on a phone. Wider, the
+   phone's own outline frames it instead (below). ----------------------------- */
 :where(.phone) .line {
   position: relative; z-index: 1; height: calc(3 * 1.55em + 32px); margin-bottom: 30px; padding: 16px 18px;
   font: 400 16px/1.55 var(--sans); letter-spacing: -0.008em; overflow: hidden;
@@ -37,16 +39,16 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
 }
-:where(.phone) .line .text { white-space: pre-wrap; user-select: text; -webkit-user-select: text; transition: opacity .2s ease, filter .2s ease; }
+:where(.phone) .line .text { white-space: pre-wrap; transition: opacity .2s ease, filter .2s ease; }
 :where(.phone) .line.out .text { opacity: 0; filter: blur(5px); }
 :where(.phone) .line .err { text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-skip-ink: none; }
 :where(.phone) .line .new { animation: land .45s ease-out both; }
+/* Tidied: the letters it changed land red, and a moment later settle to ink. */
+:where(.phone) .line .fixed { transition: color .6s ease; }
+:where(.phone) .line .fixed.now { color: var(--red); }
 @keyframes land { from { opacity: 0; filter: blur(5px); } }
 :where(.phone) .caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; border-radius: 1px; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-/* A selection, which Tidy tidies on its own. */
-:where(.phone) .line .text::selection, :where(.phone) .line .text *::selection { background: var(--sel); }
-:where(.phone) .line.sel .caret { display: none; }
 
 /* ---- The keyboard ---------------------------------------------------------- */
 :where(.phone) .stage { position: relative; }
@@ -69,14 +71,6 @@
   box-shadow: inset 0 0 0 1px var(--ghost);
   user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-/* The phone's sides: they carry on up from the keyboard's edges, past the
-   field, and fade out. */
-:where(.phone) .kb::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 16 * var(--p)); height: 240px;
-  border-inline: 1px solid var(--ghost); pointer-events: none;
-  -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent); mask-image: linear-gradient(0deg, #000 45%, transparent);
-}
-:where(.phone) :where(.kb button) { font: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where(.phone) .bar > *, :where(.phone) .k, :where(.phone) .sys > * { position: absolute; }
 
 /* Keys: placed in points, as on the phone, each row --y below the first. All
@@ -84,10 +78,9 @@
 :where(.phone) .k {
   left: calc(var(--x) * var(--p)); top: calc((var(--row1) + var(--y)) * var(--p));
   width: calc(var(--w) * var(--p)); height: calc(42.875 * var(--p)); border-radius: calc(8.5 * var(--p));
-  box-shadow: inset 0 0 0 1px var(--ghost); color: var(--ghost-legend); cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--ghost); color: var(--ghost-legend);
   transition: transform .09s ease, box-shadow .09s ease, background .09s ease, color .09s ease;
 }
-:where(.phone) .k:not(.down):hover { background: var(--ghost-hover); }
 :where(.phone) .lc, :where(.phone) .lw { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--sans); line-height: 1; }
 :where(.phone) .lc { font-size: calc(22.5 * var(--p)); font-weight: 400; padding-bottom: calc(1.5 * var(--p)); }
 :where(.phone) .lw { font-size: calc(16 * var(--p)); }
@@ -212,17 +205,38 @@
 :where(.phone) .sys .dict { left: calc(347 * var(--p)); }
 :where(.phone) .sys svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
 
+/* ---- Wider than a phone: the phone itself, drawn. -------------------------------
+   A hairline from the top of its screen, with the phone's own corners (as the
+   keyboard's bottom ones), down its sides to the keyboard, which runs edge to
+   edge, square at the top, as on the phone, so its edges carry the sides on.
+   It's the Mac window's kin: no fill, no lines inside it. The words sit in
+   the middle of the screen above the keyboard, as far from its top as from
+   the keyboard. */
+@media (min-width: 601px) {
+  .phone { display: flex; flex-direction: column; container-type: inline-size; }
+  .phone::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: calc(100% - 100cqw * 344.5 / 402); pointer-events: none;
+    border: 1px solid var(--ghost); border-bottom: 0; border-radius: 15.4cqw 15.4cqw 0 0 / 16.15cqw 16.15cqw 0 0;
+  }
+  :where(.phone) .kb { border-top-left-radius: 0; border-top-right-radius: 0; }
+  :where(.phone) .line {
+    flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center;
+    height: auto; min-height: calc(2 * 1.55em + 96px); margin: 0; padding: 24px 20px;
+  }
+  :where(.phone) .line::before { display: none; }
+  :where(.phone) .stage { flex: none; }
+}
+
 /* ---- On a phone: the keyboard at the bottom, as the real one. ----------------- */
 @media (max-width: 600px) {
   /* The field sits just above the keyboard, as in Messages. */
   :where(.phone) .line { margin: auto 20px 0; font-size: 17px; }
   :where(.phone) .line::before { inset: 0 -20px; -webkit-mask-image: none; mask-image: none; }
   :where(.phone) .stage { padding: 22px 3px calc(3px + env(safe-area-inset-bottom)); }
-  :where(.phone) .kb::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.phone) .line .text, :where(.phone) .k, :where(.phone) .round { transition: none; }
+  :where(.phone) .line .text, :where(.phone) .k, :where(.phone) .round, :where(.phone) .line .fixed { transition: none; }
   /* The Tidy key fades away and back rather than stepping aside, and changes
      width without a spring. */
   :where(.phone) .pill, :where(.phone) .pill.down { transition: width .2s ease, opacity .2s ease, visibility 0s; }
