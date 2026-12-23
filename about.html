@@ -43,7 +43,7 @@
 
   <div class="intro">
     <h1>Tidy fixes your writing in place, in any Mac app.</h1>
-    <p>Select some text and tap fn, or hold fn and speak. It runs on Apple&rsquo;s on-device models, so what you write and say never leaves your Mac.</p>
+    <p>Select some text and tap fn, or hold fn and speak. It runs on Apple&rsquo;s on-device models, so Tidy sends nothing you type or say off your Mac.</p>
   </div>
 
   <!-- Three parts, in the home page's order and with its names: Tidy,
@@ -116,10 +116,11 @@
     <div class="note">
       <h3>Mac only</h3>
       <div>
-        <p>Click <b>Record</b> in Tidy&rsquo;s window. Tidy writes down who said what: you as <b>Me</b>, and the people on the call by voice, in the order they first speak. It hears any call app without joining the call.</p>
+        <p>Click <b>Record</b> in Tidy&rsquo;s window. Tidy writes down who said what: you by your name, and the people on the call by voice, in the order they first speak. It hears any call app without joining the call.</p>
         <p>When a call starts, Tidy offers to record it, and when it ends, to stop. It never records unless you click Record.</p>
         <p>Each meeting is a transcript, named after its calendar event or from what was said. With Apple Intelligence on, Tidy writes notes on it too: what it was about, what was decided, who does what, and the dates and numbers said. They&rsquo;re under Meetings in Tidy&rsquo;s window, ready to search, copy or export, and saved as plain JSON in ~/Library/Application Support/Tidy/Meetings, or in a folder you choose in Settings, such as one in Dropbox.</p>
-        <p>To bring in meetings from Granola, click <b>Import&hellip;</b> beside Meetings from Granola in Settings, or drop the files on Tidy&rsquo;s window: a transcript copied from Granola and saved as text, Markdown, RTF or Word, or the CSV from Granola&rsquo;s Settings &rsaquo; Profile &rsaquo; Generate CSV. Granola&rsquo;s own notes come with each meeting.</p>
+        <p>To bring in meetings from Granola, click <b>Import&hellip;</b> beside Meetings from Granola in Settings. Tidy finds Granola&rsquo;s export in Downloads and offers the meetings that are new, with Granola&rsquo;s own notes. No export yet? In Granola, open Settings &rsaquo; Profile and click Generate CSV. Granola emails you a link to it, and Tidy offers the file when it lands in Downloads. For one meeting, copy its transcript in Granola and paste it in.</p>
+        <p>To let Claude or another AI assistant on your Mac read your meetings, turn on <b>Let AI assistants read your meetings</b> in Settings, then click <b>Connect&hellip;</b> beside it. It can rename them and name who spoke too, but can&rsquo;t delete them or start a recording.</p>
         <h4>First run</h4>
         <p>Recording a meeting needs the microphone too, and <b>System Audio Recording</b> to hear the call. Tidy asks the first time you record. Calendar access is up to you: with it, meetings are named after their event.</p>
       </div>
@@ -159,7 +160,8 @@
     <h2>Privacy</h2>
     <div>
       <p>Tidy sends nothing you type or say off your Mac. Fixes come from Apple&rsquo;s on-device Foundation Models, or the Mac&rsquo;s spell checker, and voice notes are transcribed on device by Apple&rsquo;s Speech framework. Tidy listens while you hold <kbd class="cap s" data-key="Fn">fn</kbd>, and for a moment after you let go so your last word isn&rsquo;t cut off. The audio isn&rsquo;t kept.</p>
-      <p>A meeting is recorded only after you click Record: your microphone, and the call&rsquo;s sound from the Mac. It&rsquo;s transcribed on your Mac, and the recording is deleted once its transcript is saved. Tidy&rsquo;s notes on it are written by Apple Intelligence on your Mac too, and importing from Granola reads only the files you choose. Voices are told apart on your Mac too, and nothing about anyone&rsquo;s voice is kept. To offer to record a call, Tidy checks which apps are using a microphone; it never hears them. With calendar access, Tidy reads a meeting&rsquo;s event for its name and who was invited, and only reads.</p>
+      <p>A meeting is recorded only after you click Record: your microphone, and the call&rsquo;s sound from the Mac. It&rsquo;s transcribed on your Mac, and the recording is deleted once its transcript is saved. Tidy&rsquo;s notes on it are written by Apple Intelligence on your Mac too, and to import from Granola, Tidy looks through recent CSV and TSV files in Downloads for its export, for up to two days after you open Import from Granola, and brings nothing in until you ask. Voices are told apart on your Mac too, and nothing about anyone&rsquo;s voice is kept. To offer to record a call, Tidy checks which apps are using a microphone; it never hears them. With calendar access, Tidy reads a meeting&rsquo;s event for its name and who was invited, and only reads.</p>
+      <p>When you let an AI assistant read your meetings, Tidy sends nothing. The AI assistant you connect reads your meetings and sends them to its service.</p>
       <p>Tidy&rsquo;s only network requests are a daily check of its update feed on GitHub, so it can offer new versions, and the update itself when you install one. Nothing you write or say goes with them. The counts in Tidy&rsquo;s window stay on your Mac.</p>
       <p>Nothing you type or say leaves your iPhone. <a class="u" href="privacy.html">Privacy policy</a>.</p>
     </div>
